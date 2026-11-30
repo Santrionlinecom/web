@@ -6,6 +6,7 @@ import { muatKatalog } from '$lib/server/katalog';
 import { FITUR_LEMBAGA } from '$lib/fitur-lembaga';
 import { HALAMAN_APLIKASI } from '$lib/halaman-aplikasi';
 import { pelajaranTerbit } from '$lib/server/belajar';
+import { GLOBAL_TERBIT, PATH as PATH_GLOBAL } from '$lib/global-ebook.js';
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const ASAL = 'https://santrionline.com';
@@ -25,7 +26,9 @@ const PAGES = [
 	{ path: '/kontak', changefreq: 'yearly', priority: '0.4' },
 	{ path: '/kebijakan-privasi', changefreq: 'yearly', priority: '0.3' },
 	...HALAMAN_APLIKASI.map((h) => ({ path: h.path, changefreq: 'monthly', priority: '0.9' })),
-	...FITUR_LEMBAGA.map((f) => ({ path: `/fitur/${f.slug}`, changefreq: 'monthly', priority: '0.8' }))
+	...FITUR_LEMBAGA.map((f) => ({ path: `/fitur/${f.slug}`, changefreq: 'monthly', priority: '0.8' })),
+	// Ebook /global (EN) + /global/id (ID): masuk sitemap hanya setelah pemilik menyetujui (GLOBAL_TERBIT).
+	...(GLOBAL_TERBIT ? [PATH_GLOBAL.en, PATH_GLOBAL.id].map((path) => ({ path, changefreq: 'monthly', priority: '0.6' })) : [])
 	// Index /katalog, /fitur, /literasi sengaja tidak ada (404) — jangan dimasukkan.
 ];
 
