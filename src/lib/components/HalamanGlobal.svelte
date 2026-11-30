@@ -108,8 +108,8 @@
 	{#if !GLOBAL_TERBIT}
 		<p class="draf" role="note">{t.draf}</p>
 	{/if}
-	<header class="border-b border-so-border/80 bg-white">
-		<div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+	<header class="border-b border-so-border/80 bg-white px-4 sm:px-6">
+		<div class="mx-auto flex max-w-5xl items-center justify-between gap-3 py-3">
 			<a href="/" class="inline-flex items-center gap-2.5 text-base font-bold text-so-green">
 				<img src={logo} alt="" width="36" height="36" class="size-9 rounded-xl object-cover" />
 				SantriOnline
@@ -126,7 +126,7 @@
 			<div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
 				<div>
 					<p class="eyebrow">{t.eyebrow}</p>
-					<h1 class="mt-3 text-[2.15rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-so-ink sm:text-5xl">{t.h1}</h1>
+					<h1 class="mt-3 text-[2.15rem] leading-[1.08] font-extrabold tracking-[-0.02em] text-so-ink sm:text-5xl">{t.h1}</h1>
 					<p class="mt-5 max-w-xl text-lg leading-8 text-so-muted">{t.lead}</p>
 					<div class="mt-7 flex flex-wrap items-center gap-4">
 						<a class="btn-utama" href={beli} data-pending={pending ? 'true' : undefined} aria-disabled={pending ? 'true' : undefined} rel={pending ? undefined : 'noopener'}>
@@ -153,7 +153,7 @@
 		</section>
 
 		<section class="px-4 py-12 sm:px-6 lg:py-16" aria-labelledby="siapa">
-			<div class="mx-auto max-w-3xl">
+			<div class="mx-auto max-w-5xl"><div class="max-w-3xl">
 				<h2 id="siapa" class="judul">{t.siapaJudul}</h2>
 				<ul class="mt-5 space-y-3">
 					{#each t.siapaFakta as f (f)}
@@ -165,13 +165,13 @@
 				{:else}
 					<p class="mt-6 text-lg leading-8 text-so-muted">{t.siapaPlaceholder}</p>
 				{/if}
-			</div>
+			</div></div>
 		</section>
 
 		<section class="border-y border-so-border/70 bg-so-cream px-4 py-12 sm:px-6 lg:py-16" aria-labelledby="isi">
 			<div class="mx-auto max-w-5xl">
 				<h2 id="isi" class="judul">{t.isiJudul}</h2>
-				<ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{#each t.isiBab as b, i (b.judul)}
 						<li class="kartu">
 							<span class="no">{i + 1}</span>
@@ -187,7 +187,7 @@
 			<div class="mx-auto max-w-5xl">
 				<h2 id="bukti" class="judul">{t.buktiJudul}</h2>
 				<p class="mt-3 max-w-2xl text-so-muted">{t.buktiLead}</p>
-				<ul class="mt-6 grid gap-3 sm:grid-cols-2">
+				<ul class="mt-6 grid gap-4 sm:grid-cols-2">
 					{#each t.bukti as b (b.judul)}
 						<li class="kartu">
 							<span class="block font-bold text-so-ink">{b.judul}</span>
@@ -202,7 +202,7 @@
 		</section>
 
 		<section class="border-y border-so-border/70 bg-so-cream px-4 py-12 sm:px-6 lg:py-16" aria-labelledby="harga">
-			<div class="mx-auto max-w-3xl">
+			<div class="mx-auto max-w-5xl"><div class="max-w-3xl">
 				<h2 id="harga" class="judul">{t.hargaJudul}</h2>
 				<div class="harga mt-6">
 					<p class="text-4xl font-extrabold tracking-[-0.02em] text-so-ink">{t.hargaTampil}</p>
@@ -218,11 +218,11 @@
 					</div>
 					<p class="jujur mt-6">{t.jujur}</p>
 				</div>
-			</div>
+			</div></div>
 		</section>
 
 		<section class="px-4 py-12 sm:px-6 lg:py-16" aria-labelledby="faq">
-			<div class="mx-auto max-w-3xl">
+			<div class="mx-auto max-w-5xl"><div class="max-w-3xl">
 				<h2 id="faq" class="judul">{t.faqJudul}</h2>
 				<div class="mt-6 divide-y divide-so-border border-y border-so-border">
 					{#each t.faq as f (f.q)}
@@ -235,7 +235,7 @@
 				<p class="mt-8">
 					<a class="btn-garis" href={JASA_URL} rel="noopener">{t.jasaLabel} ↗</a>
 				</p>
-			</div>
+			</div></div>
 		</section>
 	</main>
 
@@ -272,7 +272,7 @@
 		font-size: 1.75rem;
 		line-height: 1.2;
 		font-weight: 800;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.01em;
 		color: var(--color-so-ink);
 	}
 	.lg {
@@ -294,7 +294,9 @@
 		padding: 0.85rem 1.5rem;
 	}
 	.btn-utama[data-pending] {
-		background: #444;
+		background: #ececec;
+		color: #333;
+		border: 1px dashed #777;
 		cursor: not-allowed;
 	}
 	.btn-garis {
@@ -368,15 +370,15 @@
 		flex-direction: column;
 		width: min(100%, 300px);
 		aspect-ratio: 148 / 210;
-		border: 1px solid #d4d4d4;
+		border: 1px solid #bdbdbd;
 		border-radius: 6px;
-		background: #fff;
+		background: #fcfcfa;
 		box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.35);
 		padding: 1.4rem 1.2rem 1rem;
 		overflow: hidden;
 	}
 	.sampul .kk {
-		font-size: 0.6rem;
+		font-size: 0.68rem;
 		font-weight: 800;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
@@ -384,8 +386,8 @@
 	}
 	.sampul .jj {
 		margin-top: 0.6rem;
-		font-size: 1.45rem;
-		line-height: 1.1;
+		font-size: 1.75rem;
+		line-height: 1.08;
 		font-weight: 800;
 		letter-spacing: -0.03em;
 		color: #111;
@@ -399,7 +401,7 @@
 	}
 	.sampul .pp {
 		margin-top: 0.5rem;
-		font-size: 0.75rem;
+		font-size: 0.85rem;
 		font-weight: 700;
 	}
 	summary::-webkit-details-marker {
