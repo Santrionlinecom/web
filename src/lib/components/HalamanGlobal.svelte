@@ -126,7 +126,7 @@
 			<div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
 				<div>
 					<p class="eyebrow">{t.eyebrow}</p>
-					<h1 class="mt-3 text-[2.15rem] leading-[1.08] font-extrabold tracking-[-0.02em] text-so-ink sm:text-5xl">{t.h1}</h1>
+					<h1 class="mt-3 text-[2.15rem] leading-[1.12] font-extrabold tracking-[-0.02em] text-so-ink sm:text-5xl">{t.h1}</h1>
 					<p class="mt-5 max-w-xl text-lg leading-8 text-so-muted">{t.lead}</p>
 					<div class="mt-7 flex flex-wrap items-center gap-4">
 						<a class="btn-utama" href={beli} data-pending={pending ? 'true' : undefined} aria-disabled={pending ? 'true' : undefined} rel={pending ? undefined : 'noopener'}>
@@ -139,6 +139,7 @@
 				<figure class="sampul" aria-hidden="true">
 					<span class="kk">SantriOnline</span>
 					<span class="jj">{t.h1}</span>
+					<span class="ss">{lang === 'en' ? 'Web, apps and automation from a village laptop. No office.' : 'Web, aplikasi, dan otomasi dari laptop di desa. Tanpa kantor.'}</span>
 					<svg viewBox="0 0 236 110" class="mt-auto w-full" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M-4 70 C 30 54, 64 56, 96 64 S 170 46, 240 60 V 110 H -4 Z" fill="#f3f3f3" />
 						<path d="M-4 86 H 240" />
@@ -193,7 +194,7 @@
 							<span class="block font-bold text-so-ink">{b.judul}</span>
 							<span class="mt-1 block text-sm leading-6 text-so-muted">{b.isi}</span>
 							{#if b.href}
-								<a class="mt-3 inline-block text-sm font-bold text-so-green underline underline-offset-4" href={b.href} rel="noopener">{b.tautan} ↗</a>
+								<a class="mt-2 inline-block py-2 text-sm font-bold text-so-green underline underline-offset-4" href={b.href} rel="noopener">{b.tautan} ↗</a>
 							{/if}
 						</li>
 					{/each}
@@ -387,7 +388,7 @@
 	.sampul .jj {
 		margin-top: 0.6rem;
 		font-size: 1.75rem;
-		line-height: 1.08;
+		line-height: 1.12;
 		font-weight: 800;
 		letter-spacing: -0.03em;
 		color: #111;
@@ -398,6 +399,15 @@
 		margin-right: -1.2rem;
 		width: calc(100% + 2.4rem);
 		max-width: none;
+	}
+	.sampul .ss {
+		margin-top: 0.7rem;
+		font-size: 0.82rem;
+		line-height: 1.45;
+		color: #444;
+	}
+	.kartu span {
+		text-wrap: pretty;
 	}
 	.sampul .pp {
 		margin-top: 0.5rem;
