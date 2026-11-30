@@ -1291,7 +1291,7 @@
 		gap: 8px;
 	}
 	.bm-topik a {
-		padding: 6px 12px;
+		padding: 9px 14px;
 		border: 1px solid var(--garis);
 		border-radius: 999px;
 		background: var(--abu);

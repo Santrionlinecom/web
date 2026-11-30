@@ -22,9 +22,7 @@ export const MENU_KATALOG: Tautan[] = [
 
 export const MENU_BELAJAR: Tautan[] = [
 	{ href: '/belajar', label: 'Fondasi Muslim', ket: 'Pelajaran bertahap dari nol' },
-	{ href: urlBahtsul('', 'menu'), label: 'Hasil Bahtsul Masail', ket: 'Keputusan Muktamar NU, LBM NU, dan pesantren' },
-	{ href: '/tipe-santri', label: 'Tipe Santri', ket: 'Kenali gaya belajarmu' },
-	{ href: '/video', label: 'Video', ket: 'Kajian pendek fikih dan adab' }
+	{ href: urlBahtsul('', 'menu'), label: 'Hasil Bahtsul Masail', ket: 'Keputusan Muktamar NU, LBM NU, dan pesantren' }
 ];
 
 export const MENU_LEMBAGA: Tautan[] = [
