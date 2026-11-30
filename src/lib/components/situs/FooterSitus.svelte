@@ -80,7 +80,7 @@
 	}
 	@media (min-width: 900px) {
 		.fg {
-			grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+			grid-template-columns: 1.4fr repeat(5, 1fr);
 		}
 		.fb {
 			grid-column: auto;

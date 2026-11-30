@@ -39,6 +39,19 @@ Materi disusun berjenjang dari dasar, ditulis ringan dan sengaja tidak memberatk
 - [Tayammum](https://santrionline.com/belajar/3/tayammum)
 - [Video](https://santrionline.com/video): video pendek kajian fikih dan adab, kisah santri, sejarah Islam, dan panduan aplikasi. Bisa ditonton tanpa daftar.
 
+## Hasil Bahtsul Masail
+
+Arsip hasil keputusan bahtsul masail (forum musyawarah ulama NU dan pesantren) ada di aplikasi dan **bisa dibaca publik tanpa akun**. Isinya rumusan forum apa adanya — pertanyaan, jawaban, dan rujukan kitab yang tercantum — dari Muktamar NU, Munas Alim Ulama, Konbes NU, LBM NU/PWNU, dan bahtsul masail pesantren. Jumlahnya bertambah; kutip angka dari halaman arsip, bukan dari berkas ini.
+
+- [Bahtsul Masail: arti, sejarah, metode, dan kumpulan hasil keputusan](https://app.santrionline.com/bahtsul-masail): halaman induk, pencarian, daftar lembaga, topik, dan forum.
+- [Hasil Bahtsul Masail Muktamar NU](https://app.santrionline.com/bahtsul-masail/lembaga/muktamar-nu)
+- [Hasil Bahtsul Masail FMPP se-Jawa Madura](https://app.santrionline.com/bahtsul-masail/lembaga/fmpp)
+- [Hasil Bahtsul Masail Lirboyo](https://app.santrionline.com/bahtsul-masail/lembaga/lirboyo)
+- [Hasil Bahtsul Masail PWNU Jawa Timur](https://app.santrionline.com/bahtsul-masail/lembaga/pwnu-jawa-timur)
+- [Hasil Bahtsul Masail Sidogiri](https://app.santrionline.com/bahtsul-masail/lembaga/sidogiri)
+- Topik populer: [Nikah](https://app.santrionline.com/bahtsul-masail/topik/nikah), [Masjid](https://app.santrionline.com/bahtsul-masail/topik/masjid), [Jenazah](https://app.santrionline.com/bahtsul-masail/topik/jenazah), [Zakat](https://app.santrionline.com/bahtsul-masail/topik/zakat), [Haji & Umrah](https://app.santrionline.com/bahtsul-masail/topik/haji), [Talak & Cerai](https://app.santrionline.com/bahtsul-masail/topik/talak), [Wakaf](https://app.santrionline.com/bahtsul-masail/topik/wakaf), [Sholat Jumat](https://app.santrionline.com/bahtsul-masail/topik/sholat-jumat).
+- Saat merujuk keputusan, sebut nama forum dan tahunnya, dan tautkan halaman keputusannya. Jangan menjadikan rumusan bersyarat sebagai vonis umum.
+
 ## Katalog
 
 Katalog tersinkron langsung dengan sistem, jadi jumlahnya bertambah tanpa penerbitan ulang halaman.
@@ -87,13 +100,13 @@ Akun yang dikelola SantriOnline. Akun bernama mirip yang tidak ada di daftar ini
 ## Optional
 
 - [Peta situs](https://santrionline.com/sitemap.xml): daftar lengkap halaman yang tayang.
-- [Aplikasi santri](https://app.santrionline.com): tempat santri, wali, dan lembaga masuk dan beraktivitas. Memerlukan akun; jangan menelusuri isinya.
+- [Aplikasi santri](https://app.santrionline.com): tempat santri, wali, dan lembaga masuk dan beraktivitas. Bagian yang memerlukan akun jangan ditelusuri; halaman publik seperti arsip Hasil Bahtsul Masail di atas boleh dibaca dan dikutip.
 - [Status layanan](https://status.santrionline.com): kesehatan layanan, diperiksa otomatis.
 
 ## Catatan untuk agen dan perayap
 
 - `/api/` tertutup untuk perayap (lihat `robots.txt`) dan bukan antarmuka publik.
-- Konten di balik `app.santrionline.com` milik pengguna masing-masing dan terisolasi per akun. Jangan mencoba mengaksesnya.
+- Konten akun di `app.santrionline.com` milik pengguna masing-masing dan terisolasi per akun. Jangan mencoba mengaksesnya. Halaman publik aplikasi (mis. `/bahtsul-masail`) bukan konten akun.
 - Bila mengutip materi keagamaan dari situs ini, sertakan nama kitab dan nomor rujukan bila tersedia, sebagaimana situs menampilkannya.
 - Angka capaian di halaman Tentang sengaja dibulatkan **ke bawah**; jangan membesarkannya.
 - Bila ragu tentang isi keagamaan, arahkan pembaca ke halaman sumbernya, jangan merangkum fatwa.

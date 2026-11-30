@@ -1,0 +1,149 @@
+{
+	"_catatan": "Dibuat oleh scripts/sync-bahtsul.mjs dari halaman publik app.santrionline.com/bahtsul-masail. Jangan diedit manual.",
+	"diperbarui": "2026-11-30",
+	"total": 1487,
+	"totalForum": 200,
+	"lembaga": [
+		{
+			"slug": "muktamar-nu",
+			"nama": "Muktamar NU",
+			"keputusan": 503,
+			"forum": 38,
+			"tahun": "1926–2010"
+		},
+		{
+			"slug": "fmpp",
+			"nama": "FMPP se-Jawa Madura",
+			"keputusan": 173,
+			"forum": 18,
+			"tahun": "2016–2026"
+		},
+		{
+			"slug": "lirboyo",
+			"nama": "Lirboyo",
+			"keputusan": 85,
+			"forum": 18,
+			"tahun": "2016–2026"
+		},
+		{
+			"slug": "pwnu-jawa-timur",
+			"nama": "PWNU Jawa Timur",
+			"keputusan": 77,
+			"forum": 16,
+			"tahun": "2015–2025"
+		},
+		{
+			"slug": "sidogiri",
+			"nama": "Sidogiri",
+			"keputusan": 36,
+			"forum": 4,
+			"tahun": "2018–2023"
+		}
+	],
+	"topik": [
+		{
+			"slug": "nikah",
+			"nama": "Nikah",
+			"jumlah": 79
+		},
+		{
+			"slug": "masjid",
+			"nama": "Masjid",
+			"jumlah": 76
+		},
+		{
+			"slug": "jenazah",
+			"nama": "Jenazah",
+			"jumlah": 74
+		},
+		{
+			"slug": "zakat",
+			"nama": "Zakat",
+			"jumlah": 72
+		},
+		{
+			"slug": "haji",
+			"nama": "Haji & Umrah",
+			"jumlah": 43
+		},
+		{
+			"slug": "talak",
+			"nama": "Talak & Cerai",
+			"jumlah": 40
+		},
+		{
+			"slug": "wakaf",
+			"nama": "Wakaf",
+			"jumlah": 35
+		},
+		{
+			"slug": "sholat-jumat",
+			"nama": "Sholat Jumat",
+			"jumlah": 29
+		},
+		{
+			"slug": "qurban",
+			"nama": "Qurban",
+			"jumlah": 24
+		},
+		{
+			"slug": "waris",
+			"nama": "Waris",
+			"jumlah": 21
+		},
+		{
+			"slug": "puasa",
+			"nama": "Puasa",
+			"jumlah": 18
+		},
+		{
+			"slug": "najis",
+			"nama": "Najis & Thaharah",
+			"jumlah": 18
+		}
+	],
+	"terbaru": [
+		{
+			"slug": "problematika-jenazah-di-tengah-masyarakat-sail-ii-atm-bmw-xvi-se-madura-jawa-2026",
+			"judul": "Problematika Jenazah di Tengah Masyarakat (Sa'il: II ATM)",
+			"forum": "BMW XVI se-Madura-Jawa 2026",
+			"forumSlug": "bmw-xvi-se-madura-jawa-dalam-rangka-haul-ibu-nyai-2026",
+			"tahun": 2026
+		},
+		{
+			"slug": "analisis-jual-beli-makanan-via-aplikasi-grabfood-sail-pp-bmw-xvi-se-madura-jawa-2026",
+			"judul": "Analisis Jual-Beli Makanan via Aplikasi GrabFood (Sa'il: PP. Nurul Cholil Bangkalan)",
+			"forum": "BMW XVI se-Madura-Jawa 2026",
+			"forumSlug": "bmw-xvi-se-madura-jawa-dalam-rangka-haul-ibu-nyai-2026",
+			"tahun": 2026
+		},
+		{
+			"slug": "penceramah-dalam-acara-pernikahan-sail-pp-karangpanas-mafahim-ke-3-bahtsul-masail-2026",
+			"judul": "Penceramah dalam Acara Pernikahan (Sa'il: PP. Karangpanas)",
+			"forum": "MAFAHIM ke-3 Bahtsul Masa'il se-Jawa & Madura 2026",
+			"forumSlug": "mafahim-ke-3-bahtsul-masail-se-jawa-dan-madura-2026",
+			"tahun": 2026
+		},
+		{
+			"slug": "zakat-emas-digital-sail-ribath-nurul-anwar-mafahim-ke-3-bahtsul-masail-2026",
+			"judul": "Zakat Emas Digital (Sa'il: Ribath Nurul Anwar)",
+			"forum": "MAFAHIM ke-3 Bahtsul Masa'il se-Jawa & Madura 2026",
+			"forumSlug": "mafahim-ke-3-bahtsul-masail-se-jawa-dan-madura-2026",
+			"tahun": 2026
+		},
+		{
+			"slug": "maulid-di-masjid-sail-forum-i-aliyah-kubro-ke-xxvi-pondok-2026",
+			"judul": "Maulid di Masjid (Sail: Forum I Aliyah)",
+			"forum": "BMK ke-26 PP Nurul Cholil 2026",
+			"forumSlug": "bahtsul-masail-kubro-ke-xxvi-pondok-pesantren-2026",
+			"tahun": 2026
+		},
+		{
+			"slug": "mancing-mania-maling-sail-pp-al-falah-ploso-kubro-ke-xxvi-pondok-2026",
+			"judul": "Mancing Mania Maling (Sail: PP. Al Falah Ploso)",
+			"forum": "BMK ke-26 PP Nurul Cholil 2026",
+			"forumSlug": "bahtsul-masail-kubro-ke-xxvi-pondok-pesantren-2026",
+			"tahun": 2026
+		}
+	]
+}
