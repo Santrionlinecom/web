@@ -1,6 +1,8 @@
 // src/lib/belajar/menu.ts
 // Satu sumber menu header/footer situs baru. Semua tautan berupa <a href> asli di HTML
 // (dropdown dibuka dengan CSS :hover/:focus-within), supaya crawler melihat semuanya.
+import { urlBahtsul, urlLembaga } from '$lib/bahtsul';
+
 export const APP = 'https://app.santrionline.com';
 
 // Tautan menu ke produk di aplikasi membawa UTM agar kunjungan dari situs ini terukur.
@@ -18,6 +20,13 @@ export const MENU_KATALOG: Tautan[] = [
 	{ href: `${APP}/tutor?${utmMenu('tutor-website')}`, label: 'Tutor Video', ket: 'Video pendek: bikin website sendiri' }
 ];
 
+export const MENU_BELAJAR: Tautan[] = [
+	{ href: '/belajar', label: 'Fondasi Muslim', ket: 'Pelajaran bertahap dari nol' },
+	{ href: urlBahtsul('', 'menu'), label: 'Hasil Bahtsul Masail', ket: 'Keputusan Muktamar NU, LBM NU, dan pesantren' },
+	{ href: '/tipe-santri', label: 'Tipe Santri', ket: 'Kenali gaya belajarmu' },
+	{ href: '/video', label: 'Video', ket: 'Kajian pendek fikih dan adab' }
+];
+
 export const MENU_LEMBAGA: Tautan[] = [
 	{ href: '/aplikasi-pondok-pesantren', label: 'Aplikasi Pondok Pesantren', ket: 'Santri, keuangan, administrasi' },
 	{ href: '/aplikasi-raport-tpq', label: 'Raport TPQ', ket: 'Rapor dan setoran santri TPQ' },
@@ -29,7 +38,8 @@ export const MENU_LEMBAGA: Tautan[] = [
 ];
 
 export const MENU_UTAMA: GrupMenu[] = [
-	{ label: 'Belajar', href: '/belajar', aktif: '/belajar' },
+	// Dropdown Belajar: /belajar tetap tautan utamanya; Bahtsul Masail menuju arsip di aplikasi (UTM menu).
+	{ label: 'Belajar', href: '/belajar', aktif: '/belajar', anak: MENU_BELAJAR },
 	{ label: 'Tipe Santri', href: '/tipe-santri', aktif: '/tipe-santri' },
 	{ label: 'Video', href: '/video', aktif: '/video' },
 	{ label: 'Katalog', href: '/katalog/semua', aktif: '/katalog', anak: MENU_KATALOG },
@@ -46,12 +56,22 @@ export const FOOTER: { judul: string; lembaga?: boolean; tautan: Tautan[] }[] = 
 			{ href: '/video', label: 'Video' },
 			{ href: `${APP}/tutor?${utmMenu('tutor-website')}`, label: 'Tutor Video' },
 			{ href: `${APP}/kursus?${utmMenu('kursus')}`, label: 'Kursus Gratis' },
-			{ href: `${APP}/tanya`, label: 'Cari Isi Kitab' },
+			{ href: `${APP}/tanya`, label: 'Cari Isi Kitab' }
+		]
+	},
+	{
+		// Bacaan populer di aplikasi: Al-Qur'an + arsip Hasil Bahtsul Masail (UTM footer).
+		judul: 'Bacaan Populer',
+		tautan: [
 			{ href: `${APP}/al-quran`, label: "Al-Qur'an" },
 			{ href: `${APP}/al-quran/yasin`, label: 'Surah Yasin' },
 			{ href: `${APP}/al-quran/al-kahfi`, label: 'Surah Al-Kahfi' },
 			{ href: `${APP}/al-quran/al-mulk`, label: 'Surah Al-Mulk' },
-			{ href: `${APP}/al-quran/ayat-kursi`, label: 'Ayat Kursi' }
+			{ href: `${APP}/al-quran/ayat-kursi`, label: 'Ayat Kursi' },
+			{ href: urlBahtsul('', 'footer'), label: 'Hasil Bahtsul Masail' },
+			{ href: urlLembaga('muktamar-nu', 'footer'), label: 'Hasil Muktamar NU' },
+			{ href: urlLembaga('lirboyo', 'footer'), label: 'Bahtsul Masail Lirboyo' },
+			{ href: urlLembaga('pwnu-jawa-timur', 'footer'), label: 'Bahtsul Masail PWNU Jatim' }
 		]
 	},
 	{

@@ -118,6 +118,16 @@ Masukan sangat kami hargai — koreksi materi, laporan bug, maupun ide fitur.
 - **Bug / ide:** buka issue dengan langkah reproduksi atau tangkapan layar.
 - **Pull request:** buat dari branch baru; pastikan `npm run check` dan `npm test` lulus.
 
+## 🔄 Menyegarkan data Hasil Bahtsul Masail
+
+Blok "Hasil Bahtsul Masail" di beranda dan footer membaca `src/lib/data/bahtsul.json` (lembaga, topik populer, 6 keputusan terbaru). Tautannya langsung ke `app.santrionline.com/bahtsul-masail` dengan UTM, tanpa halaman cermin di web. Segarkan dari halaman arsip publik aplikasi, lalu kirim lewat PR:
+
+```bash
+node scripts/sync-bahtsul.mjs        # tulis ulang JSON (tiap URL dicek 200 untuk tamu)
+node scripts/sync-bahtsul.mjs --cek  # pratinjau saja
+npm test
+```
+
 ## 📬 Kontak
 
 - 🌐 [santrionline.com](https://santrionline.com) · 📱 [app.santrionline.com](https://app.santrionline.com)

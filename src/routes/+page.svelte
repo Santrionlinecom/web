@@ -3,6 +3,7 @@
 	import { ogWeb } from '$lib/og-gambar.js';
 	import JsonLd from '$lib/components/JsonLd.svelte';
 	import { SAME_AS_ORGANISASI } from '$lib/seo.js';
+	import { BAHTSUL, angkaBulatBawah, urlBahtsul, urlForum, urlKeputusan, urlLembaga, urlTopik } from '$lib/bahtsul';
 	// src/routes/+page.svelte
 	// Beranda putih "pemancing" ke app.santrionline.com (rombak Nov 2026): isi mengikuti
 	// menu dashboard aplikasi yang sudah live. Tanpa gambar di hero, tanpa JS tambahan;
@@ -242,7 +243,7 @@
 				address: { '@type': 'PostalAddress', addressLocality: 'Batu', addressRegion: 'Jawa Timur', addressCountry: 'ID' },
 				// Satu sumber profil resmi yang sudah diverifikasi: $lib/seo.js
 				sameAs: SAME_AS_ORGANISASI,
-				knowsAbout: ['Pendidikan Islam', 'Aqidah Aswaja', 'Fiqih madzhab Syafi\'i', 'Pembinaan adab', 'Manajemen santri', 'TPQ', 'Pondok pesantren', 'Rumah tahfidz'],
+				knowsAbout: ['Pendidikan Islam', 'Aqidah Aswaja', 'Fiqih madzhab Syafi\'i', 'Bahtsul Masail', 'Pembinaan adab', 'Manajemen santri', 'TPQ', 'Pondok pesantren', 'Rumah tahfidz'],
 				founder: {
 					'@type': 'Person',
 					'@id': 'https://masyogik.santrionline.com/#person',
@@ -271,6 +272,24 @@
 				description: 'Aplikasi pembinaan dan pengelolaan santri untuk TPQ, pondok pesantren, rumah tahfidz, masjid, musholla, dan lembaga Islam.'
 			},
 			{
+				// Arsip Hasil Bahtsul Masail di aplikasi (data: src/lib/data/bahtsul.json, scripts/sync-bahtsul.mjs).
+				'@type': 'ItemList',
+				'@id': 'https://santrionline.com/#bahtsul-masail',
+				name: 'Hasil Bahtsul Masail di SantriOnline',
+				description: `Kumpulan hasil keputusan bahtsul masail Muktamar NU, Munas Alim Ulama, LBM NU/PWNU, dan pesantren (${angkaBulatBawah(BAHTSUL.total)} keputusan), dibaca di aplikasi SantriOnline.`,
+				url: urlBahtsul('', 'beranda').split('?')[0],
+				numberOfItems: BAHTSUL.lembaga.length + 1,
+				itemListElement: [
+					{ '@type': 'ListItem', position: 1, name: 'Bahtsul Masail: arti, sejarah, metode, dan kumpulan hasil keputusan', url: urlBahtsul('', 'beranda').split('?')[0] },
+					...BAHTSUL.lembaga.map((l, i) => ({
+						'@type': 'ListItem',
+						position: i + 2,
+						name: `Hasil Bahtsul Masail ${l.nama}`,
+						url: urlLembaga(l.slug, 'beranda').split('?')[0]
+					}))
+				]
+			},
+			{
 				'@type': 'FAQPage',
 				mainEntity: faqs.map((faq) => ({
 					'@type': 'Question',
@@ -288,7 +307,7 @@
 		name="description"
 		content="Belajar Islam dari nol, bertahap dan gratis: video singkat, bacaan berdalil, kuis ringan. Plus aplikasi gratis untuk pondok pesantren, TPQ, dan rumah tahfidz."
 	/>
-	<meta name="keywords" content="belajar islam dari nol, belajar agama islam online gratis, tes tipe santri, santri online, aplikasi pondok pesantren gratis, aplikasi keuangan pondok pesantren gratis, aplikasi TPQ, aplikasi tahfidz, aplikasi raport madrasah diniyah, kitab kuning digital" />
+	<meta name="keywords" content="belajar islam dari nol, belajar agama islam online gratis, tes tipe santri, santri online, aplikasi pondok pesantren gratis, aplikasi keuangan pondok pesantren gratis, aplikasi TPQ, aplikasi tahfidz, aplikasi raport madrasah diniyah, kitab kuning digital, hasil bahtsul masail NU" />
 	<meta name="author" content="SantriOnline" />
 	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 	<meta property="og:type" content="website" />
@@ -419,6 +438,55 @@
 					<a class="tb tb-garis" href="/tipe-santri">Cek Tipe Santri</a>
 				</li>
 			</ol>
+		</div>
+	</section>
+
+	<!-- Hasil Bahtsul Masail: pintu ke arsip di aplikasi (tautan langsung ber-UTM, tanpa halaman cermin di web).
+	     Hanya judul dan nama forum apa adanya dari data; tidak ada teks hukum baru di sini. -->
+	<section id="bahtsul-masail" class="garis-atas" aria-labelledby="judul-bahtsul">
+		<div class="wrap">
+			<p class="kicker">Hasil Bahtsul Masail</p>
+			<h2 id="judul-bahtsul" class="h2">Kumpulan hasil bahtsul masail NU dan pesantren</h2>
+			<p class="lead">
+				Bahtsul masail adalah forum musyawarah para kiai dan santri untuk membahas persoalan yang belum jelas hukumnya, dengan rujukan kitab
+				mu'tabar. Di aplikasi SantriOnline tersimpan {angkaBulatBawah(BAHTSUL.total)} hasil keputusan dari {angkaBulatBawah(BAHTSUL.totalForum)} forum:
+				Muktamar NU dan Munas Alim Ulama, keputusan LBM NU dan PWNU, sampai bahtsul masail pesantren seperti Lirboyo, Sidogiri, dan FMPP. Setiap
+				rumusan ditampilkan apa adanya beserta rujukan kitab yang tercantum di dalamnya.
+			</p>
+			<div class="bm-g">
+				<div class="kartu bm-kol">
+					<h3>Telusuri per lembaga</h3>
+					<ul class="bm-lembaga">
+						{#each BAHTSUL.lembaga as l (l.slug)}
+							<li>
+								<a href={urlLembaga(l.slug, 'beranda')}>
+									<b>Hasil Bahtsul Masail {l.nama}</b>
+									<span>{l.keputusan} keputusan · {l.forum} forum{l.tahun ? ` · ${l.tahun}` : ''}</span>
+								</a>
+							</li>
+						{/each}
+					</ul>
+					<h3>Topik populer</h3>
+					<p class="bm-topik">
+						{#each BAHTSUL.topik as t (t.slug)}<a href={urlTopik(t.slug, 'beranda')}>{t.nama}</a>{/each}
+					</p>
+				</div>
+				<div class="kartu bm-kol">
+					<h3>Keputusan terbaru</h3>
+					<ul class="bm-terbaru">
+						{#each BAHTSUL.terbaru as k (k.slug)}
+							<li>
+								<a class="bm-judul" href={urlKeputusan(k.slug, 'beranda')}>{k.judul}</a>
+								{#if k.forum}<a class="bm-forum" href={urlForum(k.forumSlug, 'beranda')}>{k.forum}</a>{/if}
+							</li>
+						{/each}
+					</ul>
+				</div>
+			</div>
+			<p class="bm-aksi">
+				<a class="tb tb-utama" href={urlBahtsul('', 'beranda')}>Buka arsip hasil bahtsul masail <svg class="ik-s" viewBox="0 0 24 24" aria-hidden="true"><path d={IK.panah} /></svg></a>
+				<span>Bisa dibaca tanpa daftar.</span>
+			</p>
 		</div>
 	</section>
 
@@ -1174,6 +1242,109 @@
 	.tautan-baris a {
 		display: inline-block;
 		padding: 4px 0;
+	}
+
+	/* Hasil Bahtsul Masail */
+	.bm-g {
+		display: grid;
+		gap: 14px;
+	}
+	.bm-kol {
+		min-width: 0;
+	}
+	.bm-kol h3 {
+		margin: 0 0 10px;
+		font-size: 17px;
+	}
+	.bm-kol h3:not(:first-child) {
+		margin-top: 22px;
+	}
+	.bm-lembaga,
+	.bm-terbaru {
+		display: grid;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.bm-lembaga a {
+		display: grid;
+		gap: 2px;
+		padding: 9px 12px;
+		margin-inline: -12px;
+		border-radius: 12px;
+	}
+	.bm-lembaga a:hover {
+		background: var(--mint);
+	}
+	.bm-lembaga b {
+		font-size: 15px;
+		color: var(--hijau2);
+	}
+	.bm-lembaga span {
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.bm-topik {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.bm-topik a {
+		padding: 6px 12px;
+		border: 1px solid var(--garis);
+		border-radius: 999px;
+		background: var(--abu);
+		font-size: 13.5px;
+		font-weight: 700;
+		color: #334155;
+	}
+	.bm-topik a:hover {
+		border-color: var(--hijau2);
+		color: var(--hijau2);
+	}
+	.bm-terbaru li {
+		display: grid;
+		gap: 2px;
+		padding: 10px 0;
+		border-bottom: 1px solid var(--garis);
+	}
+	.bm-terbaru li:last-child {
+		border-bottom: 0;
+	}
+	.bm-judul {
+		font-size: 15px;
+		font-weight: 700;
+		line-height: 1.4;
+		color: var(--ink);
+		overflow-wrap: anywhere;
+	}
+	.bm-judul:hover,
+	.bm-forum:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.bm-forum {
+		justify-self: start;
+		padding: 2px 0;
+		font-size: 13px;
+		font-weight: 700;
+		color: var(--hijau2);
+	}
+	.bm-aksi {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 16px;
+		margin: 22px 0 0;
+		font-size: 14px;
+		color: var(--muted);
+	}
+	@media (min-width: 900px) {
+		.bm-g {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 20px;
+		}
 	}
 
 	/* Rak */
