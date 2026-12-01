@@ -65,7 +65,10 @@ before(async () => {
 		// Detail kartu tetap (tanpa DB) dan galeri video berisi — tidak di sitemap tapi publik.
 		'/katalog/game/kampung-santri',
 		'/katalog/belajar/ruang-belajar',
-		'/katalog/alat/desain-santri'
+		'/katalog/alat/desain-santri',
+		// Ebook /global + /global/id: belum di sitemap selama draf (GLOBAL_TERBIT = false), tetap wajib lolos audit.
+		'/global',
+		'/global/id'
 	];
 	for (const p of paths) {
 		const { html, status } = await render(p);

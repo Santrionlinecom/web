@@ -1,6 +1,7 @@
 <script lang="ts">
 	// src/lib/components/situs/FooterSitus.svelte
 	import { FOOTER } from '$lib/belajar/menu';
+	import { GLOBAL_TERBIT, PATH as PATH_GLOBAL } from '$lib/global-ebook.js';
 	const tahun = new Date().getFullYear();
 </script>
 
@@ -18,7 +19,11 @@
 				</div>
 			{/each}
 		</div>
-		<div class="copy">&copy; {tahun} SantriOnline · santrionline.com</div>
+		<div class="copy">
+			&copy; {tahun} SantriOnline · santrionline.com
+			<!-- Tautan kecil ke ebook berbahasa Inggris; sengaja hanya di footer, tidak di hero beranda. -->
+			{#if GLOBAL_TERBIT}· <a class="gl" href={PATH_GLOBAL.en} hreflang="en">English ebook: Work From Your Village</a>{/if}
+		</div>
 	</div>
 </footer>
 
@@ -71,6 +76,10 @@
 	}
 	.lembaga h2 {
 		color: var(--gold);
+	}
+	.copy .gl {
+		display: inline;
+		text-decoration: underline;
 	}
 	.copy {
 		border-top: 1px solid rgb(255 255 255 / 0.1);
