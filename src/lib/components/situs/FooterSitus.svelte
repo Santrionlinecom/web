@@ -10,7 +10,7 @@
 		<div class="fg">
 			<div class="fb">
 				<a class="brand" href="/"><img src="/logo-santrionline-72.webp" width="34" height="34" alt="" /> <span class="disp">SantriOnline</span></a>
-				<p>Belajar Islam bertahap bersama kitab-kitab pesantren. Aqidah Aswaja, fiqih madzhab Syafi'i. Aplikasi gratis untuk pondok, TPQ, dan rumah tahfidz.</p>
+				<p>Belajar Islam bertahap bersama kitab-kitab pesantren, dengan bimbingan para ulama dan guru di lembaga masing-masing. Mengenal perbedaan madzhab dengan adab, sambil tetap menjaga aqidah Ahlussunnah wal Jama'ah (Aswaja). Fiqihnya mengikuti madzhab Syafi'i, yang dianut mayoritas muslim Indonesia. Aplikasi gratis untuk pondok, TPQ, dan rumah tahfidz.</p>
 			</div>
 			{#each FOOTER as kol (kol.judul)}
 				<div class:lembaga={kol.lembaga}>
