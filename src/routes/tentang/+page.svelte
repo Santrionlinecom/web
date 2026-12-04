@@ -84,9 +84,10 @@
 			identifier: { '@type': 'PropertyValue', propertyID: 'NIB', value: '0229010241784' },
 			address: {
 				'@type': 'PostalAddress',
-				streetAddress: 'Jl Welirang No 25A, Pendem',
+				streetAddress: 'Jl. Welirang No. 25A, RT 06 RW 02, Pendem, Junrejo',
 				addressLocality: 'Kota Batu',
 				addressRegion: 'Jawa Timur',
+				postalCode: '65324',
 				addressCountry: 'ID'
 			},
 			founder: {
