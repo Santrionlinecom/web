@@ -40,6 +40,14 @@ SantriOnline adalah **sistem pembinaan generasi muslim**: membentuk anak muda ya
 
 Repo ini adalah **santrionline.com** — pintu masuk publik untuk belajar Islam bertahap, etalase katalog kitab & buku, dan halaman untuk lembaga. Akun, progres belajar, toko digital, dan aplikasi lembaga ada di **[app.santrionline.com](https://app.santrionline.com)**.
 
+Halaman rujukan publik di aplikasi (bisa dibaca tanpa login):
+
+- [Al-Qur'an 114 surat: Arab, latin, dan artinya](https://app.santrionline.com/al-quran)
+- [Perpustakaan kitab kuning berharakat](https://app.santrionline.com/kitab)
+- [Arsip hasil Bahtsul Masail NU dan pesantren, 1926–2026](https://app.santrionline.com/bahtsul-masail)
+- [Isra Mi'raj 2027: tanggal dan hitung mundur](https://app.santrionline.com/isra-miraj)
+- [Tes Nalar Santri (ala tes IQ, gratis)](https://app.santrionline.com/iq)
+
 > **Arah keilmuan:** Ahlus Sunnah wal Jama'ah, fiqih madzhab Syafi'i. Materi agama tayang setelah diperiksa; setiap bacaan mencantumkan dalil dan sumbernya.
 
 ## 🧩 Fitur

@@ -22,7 +22,11 @@ export const MENU_KATALOG: Tautan[] = [
 
 export const MENU_BELAJAR: Tautan[] = [
 	{ href: '/belajar', label: 'Fondasi Muslim', ket: 'Pelajaran bertahap dari nol' },
-	{ href: urlBahtsul('', 'menu'), label: 'Hasil Bahtsul Masail', ket: 'Keputusan Muktamar NU, LBM NU, dan pesantren' }
+	{ href: urlBahtsul('', 'menu'), label: 'Hasil Bahtsul Masail', ket: 'Keputusan Muktamar NU, LBM NU, dan pesantren' },
+	// Halaman pilar di aplikasi (fakta disalin dari judul/meta halaman app, dicek 200 untuk tamu, 4 Des 2026).
+	// Isra Mi'raj bersifat musiman: ganti atau hapus setelah 5 Januari 2027.
+	{ href: `${APP}/isra-miraj?utm_source=santrionline.com&utm_medium=menu&utm_campaign=isra-miraj`, label: "Isra Mi'raj 2027", ket: 'Selasa, 5 Januari 2027 (27 Rajab 1448 H)' },
+	{ href: `${APP}/iq?utm_source=santrionline.com&utm_medium=menu&utm_campaign=tes-nalar`, label: 'Tes Nalar Santri', ket: 'Ala tes IQ, gratis, hasil langsung' }
 ];
 
 export const MENU_LEMBAGA: Tautan[] = [
