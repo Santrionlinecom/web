@@ -240,7 +240,14 @@
 				logo: 'https://santrionline.com/logo-santrionline.png',
 				description: 'Tempat belajar Islam bertahap dari nol, gratis tanpa biaya, dan platform digital gratis untuk pondok pesantren, TPQ, dan rumah tahfidz di Indonesia.',
 				areaServed: { '@type': 'Country', name: 'Indonesia' },
-				address: { '@type': 'PostalAddress', addressLocality: 'Batu', addressRegion: 'Jawa Timur', addressCountry: 'ID' },
+				address: {
+					'@type': 'PostalAddress',
+					streetAddress: 'Jl. Welirang No. 25A, RT 06 RW 02, Pendem, Junrejo',
+					addressLocality: 'Batu',
+					addressRegion: 'Jawa Timur',
+					postalCode: '65324',
+					addressCountry: 'ID'
+				},
 				// Satu sumber profil resmi yang sudah diverifikasi: $lib/seo.js
 				sameAs: SAME_AS_ORGANISASI,
 				knowsAbout: ['Pendidikan Islam', 'Aqidah Aswaja', 'Fiqih madzhab Syafi\'i', 'Bahtsul Masail', 'Pembinaan adab', 'Manajemen santri', 'TPQ', 'Pondok pesantren', 'Rumah tahfidz'],
