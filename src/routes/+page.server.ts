@@ -2,6 +2,7 @@
 // D1 tidak tersedia / gagal -> rak kosong dan beranda memakai daftar pilihan bawaan.
 import type { PageServerLoad } from './$types';
 import { muatKatalog, muatKitabPerBidang, type ItemKatalog } from '$lib/server/katalog';
+import { muatPenilaianApp } from '$lib/penilaian-app.js';
 
 const ringkas = (i: ItemKatalog) => ({
 	slug: i.slug,
@@ -14,7 +15,8 @@ const ringkas = (i: ItemKatalog) => ({
 
 export const load: PageServerLoad = async ({ platform, setHeaders }) => {
 	const db = (platform?.env as { DB?: D1Database } | undefined)?.DB;
-	const [rak, bidang] = await Promise.all([muatKatalog(db), muatKitabPerBidang(db, 4)]);
+	// Penilaian Pengguna (app_ulasan): null bila gagal -> bagian penilaian tidak ditampilkan.
+	const [rak, bidang, penilaian] = await Promise.all([muatKatalog(db), muatKitabPerBidang(db, 4), muatPenilaianApp(db)]);
 
 	const ambil = (id: string) => rak.find((r) => r.id === id)?.item ?? [];
 	// Kitab: rak terbaru + beberapa per bidang supaya ragam ilmunya terlihat.
@@ -27,6 +29,7 @@ export const load: PageServerLoad = async ({ platform, setHeaders }) => {
 		kitab,
 		buku: ambil('buku').map(ringkas),
 		produk: ambil('produk').map(ringkas),
-		jumlahKitab
+		jumlahKitab,
+		penilaian
 	};
 };
