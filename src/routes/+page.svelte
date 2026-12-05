@@ -3,6 +3,7 @@
 	import { ogWeb } from '$lib/og-gambar.js';
 	import JsonLd from '$lib/components/JsonLd.svelte';
 	import { SAME_AS_ORGANISASI } from '$lib/seo.js';
+	import { URL_BERI_NILAI, cukupPenilaian, formatRata, softwareApplicationLd } from '$lib/penilaian-app.js';
 	import { BAHTSUL, angkaBulatBawah, urlBahtsul, urlForum, urlKeputusan, urlLembaga, urlTopik } from '$lib/bahtsul';
 	// src/routes/+page.svelte
 	// Beranda putih "pemancing" ke app.santrionline.com (rombak Nov 2026): isi mengikuti
@@ -228,7 +229,13 @@
 		}
 	];
 
-	const structuredData = {
+	// Penilaian Pengguna: angka di halaman dan di JSON-LD dari objek yang sama.
+	const penilaian = $derived(data.penilaian ?? null);
+	const penilaianCukup = $derived(cukupPenilaian(penilaian));
+	const persenBintang = $derived(penilaian ? Math.max(0, Math.min(100, (penilaian.rata / 5) * 100)) : 0);
+	const bintangTeks = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
+
+	const structuredData = $derived({
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
@@ -268,16 +275,8 @@
 				inLanguage: 'id-ID',
 				publisher: { '@id': 'https://santrionline.com/#organization' }
 			},
-			{
-				'@type': 'SoftwareApplication',
-				name: 'SantriOnline App',
-				url: 'https://app.santrionline.com/',
-				applicationCategory: 'EducationalApplication',
-				operatingSystem: 'Web',
-				inLanguage: 'id-ID',
-				offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
-				description: 'Aplikasi pembinaan dan pengelolaan santri untuk TPQ, pondok pesantren, rumah tahfidz, masjid, musholla, dan lembaga Islam.'
-			},
+			// aggregateRating hanya bila penilai nyata >= AMBANG_RATING_SCHEMA ($lib/penilaian-app.js).
+			softwareApplicationLd(data.penilaian),
 			{
 				// Arsip Hasil Bahtsul Masail di aplikasi (data: src/lib/data/bahtsul.json, scripts/sync-bahtsul.mjs).
 				'@type': 'ItemList',
@@ -305,7 +304,7 @@
 				}))
 			}
 		]
-	};
+	});
 </script>
 
 <svelte:head>
@@ -640,6 +639,43 @@
 		</div>
 	</section>
 
+	{#if penilaian}
+		<section id="penilaian" class="garis-atas" aria-labelledby="judul-penilaian" data-penilai={penilaian.jumlah}>
+			<div class="wrap">
+				<p class="kicker">Dari pengguna</p>
+				<h2 id="judul-penilaian" class="h2">Penilaian Pengguna</h2>
+				{#if penilaianCukup}
+					<div class="nilai-ringkas">
+						<p class="nilai-angka">{formatRata(penilaian.rata)}</p>
+						<div>
+							<span class="bintang" role="img" aria-label={`Rata-rata ${formatRata(penilaian.rata)} dari 5 bintang`}>
+								<span class="bintang-isi" style={`width: ${persenBintang}%`}></span>
+							</span>
+							<p class="nilai-jumlah">dari {penilaian.jumlah} penilai</p>
+						</div>
+					</div>
+				{:else}
+					<p class="lead">
+						Belum ada cukup penilaian. Rata-rata bintang tampil di sini setelah paling sedikit 5 pengguna memberi nilai{#if penilaian.jumlah > 0}&nbsp;(sekarang {penilaian.jumlah} penilai){/if}.
+					</p>
+				{/if}
+				{#if penilaian.komentar.length > 0}
+					<ul class="kisi kisi-3 ulasan-daftar">
+						{#each penilaian.komentar as k, i (i)}
+							<li class="kartu ulasan">
+								<p class="ulasan-bintang" role="img" aria-label={`${k.bintang} dari 5 bintang`}>{bintangTeks(k.bintang)}</p>
+								<p class="ulasan-isi">{k.komentar}</p>
+								<p class="ulasan-nama">{k.nama}</p>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				<p class="catatan-nilai">Satu akun satu nilai, diberikan pengguna terdaftar tanpa imbalan apa pun. Komentar ditinjau sebelum tampil.</p>
+				<a class="tb tb-garis" href={URL_BERI_NILAI}>Beri nilai di app</a>
+			</div>
+		</section>
+	{/if}
+
 	<section aria-labelledby="judul-penutup">
 		<div class="wrap">
 			<div class="penutup">
@@ -905,6 +941,69 @@
 	}
 
 	/* Judul bagian */
+	.nilai-ringkas {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-top: 16px;
+	}
+	.nilai-angka {
+		margin: 0;
+		font-size: 44px;
+		font-weight: 800;
+		line-height: 1;
+		color: var(--ink);
+	}
+	.nilai-jumlah {
+		margin: 4px 0 0;
+		font-size: 14px;
+		color: #4b5563;
+	}
+	.bintang {
+		position: relative;
+		display: inline-block;
+		font-size: 24px;
+		line-height: 1;
+		letter-spacing: 2px;
+		color: #d1d5db;
+	}
+	.bintang::before {
+		content: '★★★★★';
+	}
+	.bintang-isi {
+		position: absolute;
+		inset: 0 auto 0 0;
+		overflow: hidden;
+		white-space: nowrap;
+		color: #b45309;
+	}
+	.bintang-isi::before {
+		content: '★★★★★';
+	}
+	.ulasan-daftar {
+		margin-top: 20px;
+	}
+	.ulasan-bintang {
+		margin: 0;
+		color: #b45309;
+		letter-spacing: 2px;
+	}
+	.ulasan .ulasan-isi {
+		margin: 8px 0 0;
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+	.ulasan .ulasan-nama {
+		margin: 8px 0 0;
+		font-size: 13px;
+		font-weight: 700;
+		color: #374151;
+	}
+	.catatan-nilai {
+		margin: 16px 0 12px;
+		font-size: 13px;
+		color: #4b5563;
+	}
 	.kicker {
 		margin: 0;
 		font-size: 12.5px;

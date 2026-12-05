@@ -19,7 +19,9 @@ test('homepage memiliki fondasi SEO nasional dan social preview lengkap', () => 
 	assert.match(source, /<MetaGambar src=\{ogWeb\('\/'\)\}/);
 	assert.doesNotMatch(source, /og-santrionline\.png/);
 	assert.match(source, /'@type': 'Organization'/);
-	assert.match(source, /'@type': 'SoftwareApplication'/);
+	// SoftwareApplication kini dibangun $lib/penilaian-app.js (aggregateRating hanya bila penilai >= 5).
+	assert.match(source, /softwareApplicationLd\(data\.penilaian\)/);
+	assert.match(read('src/lib/penilaian-app.js'), /'@type': 'SoftwareApplication'/);
 	assert.match(source, /'@type': 'FAQPage'/);
 	assert.match(source, /const appBaseUrl = 'https:\/\/app\.santrionline\.com'/);
 	assert.match(source, /const appRegisterUrl = `\$\{appBaseUrl\}\/register`/);
