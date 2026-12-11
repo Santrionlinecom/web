@@ -179,7 +179,7 @@ export const FITUR_LEMBAGA: FiturLembaga[] = [
 			{ nama: 'Hafalan belum lancar ditandai', isi: 'Setoran yang dinilai “belum” atau “cukup” terkumpul di satu daftar, sehingga guru tahu apa yang harus dimurojaah.' }
 		],
 		belumAda: [
-			'Ujian pilihan ganda / CBT untuk mata pelajaran (fiqih, tajwid, dsb.) sebagai modul lembaga — belum ada; kuis yang tersedia saat ini adalah Ruang Belajar untuk santri secara mandiri.',
+			'Ujian pilihan ganda / CBT untuk mata pelajaran (fiqih, tajwid, dsb.) sebagai modul lembaga — belum ada; untuk belajar mandiri, santri bisa memakai kursus gratis di aplikasi.',
 			'Rekaman suara setoran/ujian — belum ada.',
 			'Penjadwalan ujian otomatis dengan pengingat — belum ada.',
 			'Predikat (mumtaz, jayyid jiddan, dst.), penguji ganda, dan syahadah per juz — belum ada; nilai dicatat sebagai angka 0–100.',

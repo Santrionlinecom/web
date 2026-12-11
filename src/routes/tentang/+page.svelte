@@ -29,6 +29,12 @@
 
 	const produk = [
 		{
+			judul: "Al-Qur'an & Ibadah",
+			isi: "Al-Qur'an per surat dan per halaman mushaf, Cari Ayat dengan Suara untuk menemukan ayat dari bacaan, permainan hafalan Susun Ayat, serta doa dan tata cara ibadah dengan rujukan kitab.",
+			href: 'https://app.santrionline.com/al-quran',
+			tautan: "Buka Al-Qur'an"
+		},
+		{
 			judul: 'Cari Isi Kitab',
 			isi: 'Asisten tanya jawab agama yang menjawab berdasarkan kutipan kitab Aswaja dan selalu menunjukkan sumbernya, supaya jawaban bisa diperiksa ulang.',
 			href: '/#tanya',
