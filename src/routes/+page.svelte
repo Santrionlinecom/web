@@ -100,7 +100,15 @@
 		mushaf: 'M12 6.25v13m0-13C10.2 4.8 7.7 4 5 4v13c2.7 0 5.2.8 7 2.25m0-13C13.8 4.8 16.3 4 19 4v13c-2.7 0-5.2.8-7 2.25',
 		kelas: 'M3 9l9-5 9 5-9 5-9-5Zm4 2.3V16c0 1.1 2.2 3 5 3s5-1.9 5-3v-4.7',
 		video: 'M4 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm12 4 5-3v10l-5-3',
-		khutbah: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 8a6 6 0 0 0 12 0M12 17v4M8 21h8',
+		mik: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 8a6 6 0 0 0 12 0M12 17v4M8 21h8',
+		mimbar: 'M4 8h16l-2.5 5h-11L4 8Zm8 5v7m-4 0h8M9 8V5h6v3',
+		halaman: 'M9 3h8l3 3v12H9V3Zm8 0v3h3M5 7v14h11M12 10h5M12 13.5h5',
+		balok: 'M4 13h7v7H4v-7Zm9 0h7v7h-7v-7ZM8.5 4h7v7h-7V4Z',
+		bulan: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z',
+		bintang8: 'M5.5 5.5h13v13h-13v-13ZM12 2.8l9.2 9.2-9.2 9.2L2.8 12 12 2.8Z',
+		tanya: 'M4 5h16v11H9l-5 4V5Zm5.5 3.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 14h.01',
+		jejak: 'M6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12-14a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16',
+		kubus: 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9m0-9L4 7.5',
 		toko: 'M4 8h16l-1.2 11.1a1 1 0 0 1-1 .9H6.2a1 1 0 0 1-1-.9L4 8Zm4 0V6a4 4 0 0 1 8 0v2',
 		hati: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z',
 		cek: 'M5 12l5 5L20 7',
@@ -126,60 +134,139 @@
 		{ judul: 'Komunitas', isi: 'Belajar bersama lembaga: halaqah, setoran hafalan, dan pengumuman.', href: '/lembaga', label: 'Untuk Lembaga', ikon: IK.orang }
 	];
 
-	// Isi aplikasi (menu dashboard) yang sudah bisa dibuka hari ini (dicek ke app.santrionline.com, Nov 2026).
-	type Fitur = { judul: string; isi: string; href: string; cta: string; ikon: string; bidang?: string[] };
-	const FITUR = $derived<Fitur[]>([
+	// Isi aplikasi, dikelompokkan seperti halaman /fitur di aplikasi (app: src/lib/fitur-katalog.ts).
+	// Dicek ke app.santrionline.com 11 Des 2026: setiap tautan 200 untuk tamu (kecuali yang ditandai perlu masuk).
+	// Al-Qur'an & ibadah di depan; fitur bergerbang "sahkan" yang belum disahkan (mis. Kalkulator Zakat) tidak ditampilkan.
+	type Fitur = { judul: string; isi: string; href: string; cta: string; ikon: string; bidang?: string[]; lencana?: string };
+	type GrupFitur = { id: string; judul: string; ringkas: string; kartu: Fitur[] };
+	const GRUP_FITUR = $derived<GrupFitur[]>([
 		{
-			judul: 'Perpustakaan Kitab',
-			isi: `${jumlahKitab ? `${jumlahKitab} kitab` : 'Kitab pesantren'} berharakat dari fiqih sampai sirah. Tiap kitab mencantumkan madzhab penulisnya.`,
-			href: `${appBaseUrl}/kitab`,
-			cta: 'Buka perpustakaan',
-			ikon: IK.buku,
-			bidang: ["Al-Qur'an & Tafsir", 'Aqidah', 'Fiqih', 'Hadits', 'Adab & Tasawuf', 'Nahwu & Sharaf', 'Ushul', 'Sirah']
+			id: 'quran',
+			judul: "Al-Qur'an dan ibadah",
+			ringkas: 'Bacaan harian dengan teks Arab, latin, arti, dan rujukan kitabnya. Bisa dibuka tanpa daftar.',
+			kartu: [
+				{
+					judul: "Al-Qur'an per Surat",
+					isi: '114 surat dengan teks Arab, latin, terjemah, dan tafsir ringkas per ayat.',
+					href: `${appBaseUrl}/al-quran`,
+					cta: "Baca Al-Qur'an",
+					ikon: IK.mushaf
+				},
+				{
+					judul: 'Cari Ayat dengan Suara',
+					isi: 'Lupa nama suratnya? Ketuk ikon mikrofon lalu bacakan potongan ayat. Ayat yang paling mirip langsung muncul, dan bisa juga diketik.',
+					href: `${appBaseUrl}/al-quran`,
+					cta: 'Coba cari dengan suara',
+					ikon: IK.mik,
+					lencana: 'Baru'
+				},
+				{
+					judul: 'Mushaf per Halaman',
+					isi: "Baca Al-Qur'an seperti mushaf cetak, halaman demi halaman, per juz.",
+					href: `${appBaseUrl}/kitab/quran`,
+					cta: 'Buka mushaf',
+					ikon: IK.halaman
+				},
+				{
+					judul: 'Susun Ayat',
+					isi: 'Permainan hafalan 30 juz: susun ayat kata demi kata di tiap halaman mushaf dan kumpulkan bintang. Masuk dengan akun gratis untuk bermain.',
+					href: `${appBaseUrl}/al-quran/susun-ayat`,
+					cta: 'Main Susun Ayat',
+					ikon: IK.balok,
+					lencana: 'Baru'
+				},
+				{
+					judul: 'Doa, Niat, dan Tata Cara Ibadah',
+					isi: "Doa harian, niat sholat dan puasa, sholawat, istighotsah, doa khatmil Qur'an, sampai tata cara wudhu dan sholat, dengan rujukan kitab.",
+					href: `${appBaseUrl}/ibadah`,
+					cta: 'Buka bacaan ibadah',
+					ikon: IK.bulan
+				},
+				{
+					judul: 'Asmaul Husna',
+					isi: "99 nama Allah dengan makna dan teladannya dari al-Maqshad al-Asna karya Imam al-Ghazali, beserta bacaan wiridnya.",
+					href: `${appBaseUrl}/asmaul-husna`,
+					cta: 'Baca Asmaul Husna',
+					ikon: IK.bintang8
+				}
+			]
 		},
 		{
-			judul: 'Cari Isi Kitab',
-			isi: 'Tanyakan perkara agama. Jawabannya menunjuk ke halaman kitab rujukan, jadi bisa kamu baca sendiri.',
-			href: `${appBaseUrl}/tanya`,
-			cta: 'Masuk lalu bertanya',
-			ikon: IK.cari
+			id: 'kitab',
+			judul: 'Kitab dan ilmu',
+			ringkas: 'Perpustakaan kitab pesantren dan jawaban yang selalu menunjukkan kutipan kitabnya.',
+			kartu: [
+				{
+					judul: 'Perpustakaan Kitab',
+					isi: `${jumlahKitab ? `${jumlahKitab} kitab` : 'Kitab pesantren'} berharakat dari fiqih sampai sirah. Tiap kitab mencantumkan madzhab penulisnya.`,
+					href: `${appBaseUrl}/kitab`,
+					cta: 'Buka perpustakaan',
+					ikon: IK.buku,
+					bidang: ["Al-Qur'an & Tafsir", 'Aqidah', 'Fiqih', 'Hadits', 'Adab & Tasawuf', 'Nahwu & Sharaf', 'Ushul', 'Sirah']
+				},
+				{
+					judul: 'Cari Isi Kitab',
+					isi: 'Tanyakan perkara agama. Jawabannya menunjuk ke halaman kitab rujukan, jadi bisa kamu baca sendiri.',
+					href: `${appBaseUrl}/tanya`,
+					cta: 'Masuk lalu bertanya',
+					ikon: IK.cari
+				},
+				{
+					judul: 'Tanya Jawab Kitab',
+					isi: 'Kumpulan pertanyaan santri yang sudah dijawab dari kitab ulama. Bisa dibaca siapa saja.',
+					href: `${appBaseUrl}/tanya-kitab`,
+					cta: 'Baca tanya jawab',
+					ikon: IK.tanya
+				},
+				{
+					judul: 'Susun Khutbah',
+					isi: 'Menyusun naskah khutbah Jumat dari kutipan kitab, lengkap dengan teks Arab rukun khutbah. Bisa diunduh untuk dicetak.',
+					href: `${appBaseUrl}/fitur/khutbah`,
+					cta: 'Coba susun khutbah',
+					ikon: IK.mimbar
+				}
+			]
 		},
 		{
-			judul: "Mushaf Al-Qur'an",
-			isi: '114 surat lengkap dengan teks Arab, latin, dan artinya.',
-			href: `${appBaseUrl}/al-quran`,
-			cta: "Baca Al-Qur'an",
-			ikon: IK.mushaf
-		},
-		{
-			judul: 'Ruang Belajar',
-			isi: 'Kelas bertahap dari dasar. Progres belajarmu tersimpan di akun.',
-			href: `${appBaseUrl}/belajar`,
-			cta: 'Masuk ke kelas',
-			ikon: IK.kelas
-		},
-		{
-			judul: 'Video',
-			isi: 'Kajian fikih praktis, adab menuntut ilmu, dan kisah santri dalam video pendek.',
-			href: `${appBaseUrl}/video`,
-			cta: 'Tonton video',
-			ikon: IK.video
-		},
-		{
-			judul: 'Susun Khutbah',
-			isi: 'Menyusun draf khutbah Jumat dari kutipan kitab, lengkap dengan teks Arab rukun khutbah.',
-			href: `${appBaseUrl}/fitur/khutbah`,
-			cta: 'Coba susun khutbah',
-			ikon: IK.khutbah
-		},
-		{
-			judul: 'Store',
-			isi: 'Aplikasi pendukung, template website, serta buku dan novel digital.',
-			href: `${appBaseUrl}/digital-store`,
-			cta: 'Lihat store',
-			ikon: IK.toko
+			id: 'belajar',
+			judul: 'Belajar dan teladan',
+			ringkas: 'Kursus, video, kisah para nabi dan ulama, serta latihan ibadah untuk santri dan keluarga.',
+			kartu: [
+				{
+					judul: 'Kursus Gratis',
+					isi: "Dasar Fiqih Safinatun Najah dengan matan dan makna per kata, Fondasi Aqidah Aswaja, Tahsin dan Tajwid, serta Adab Santri. Cukup masuk dengan akun.",
+					href: `${appBaseUrl}/kursus`,
+					cta: 'Lihat kursus',
+					ikon: IK.kelas
+				},
+				{
+					judul: 'Video Kajian',
+					isi: 'Kajian fiqih praktis seperti seri Safinatun Najah, adab menuntut ilmu, dan kisah santri dalam video pendek.',
+					href: `${appBaseUrl}/video`,
+					cta: 'Tonton video',
+					ikon: IK.video
+				},
+				{
+					judul: 'Kisah Nabi dan Tokoh Islam',
+					isi: "25 nabi dan rasul, para sahabat, ulama, dan Walisongo, dengan dalil dan pelajaran adabnya.",
+					href: `${appBaseUrl}/nabi`,
+					cta: 'Baca kisahnya',
+					ikon: IK.jejak
+				},
+				{
+					judul: 'Simulasi Ibadah 3D',
+					isi: 'Latihan manasik haji, umroh, dan wudhu langkah demi langkah dalam simulasi.',
+					href: `${appBaseUrl}/simulasi`,
+					cta: 'Coba simulasi',
+					ikon: IK.kubus
+				}
+			]
 		}
 	]);
+	const FITUR = $derived(GRUP_FITUR.flatMap((g) => g.kartu));
+	// Pratinjau di hero: lima pintu keislaman paling sering dicari.
+	const PRATINJAU = ["Al-Qur'an per Surat", 'Cari Ayat dengan Suara', 'Perpustakaan Kitab', 'Cari Isi Kitab', 'Doa, Niat, dan Tata Cara Ibadah'];
+	const FITUR_PRATINJAU = $derived(PRATINJAU.map((j) => FITUR.find((f) => f.judul === j)).filter((f): f is Fitur => Boolean(f)));
 
 	const LEMBAGA = [
 		{ judul: 'Data santri & presensi', isi: 'Catat hadir, izin, sakit, atau alpa setiap hari.', ikon: IK.daftar },
@@ -190,13 +277,13 @@
 		{ judul: 'Kas lembaga', isi: 'Catatan keuangan sederhana untuk pondok, TPQ, masjid, dan musholla.', ikon: IK.dompet }
 	];
 
-	const TAHAP = [
+	const TAHAP = $derived([
 		{ n: '00', judul: 'Tipe Santri', isi: 'Tes 3 menit tanpa daftar: kenali cara belajarmu dan titik mulainya.' },
-		{ n: '01', judul: 'Fondasi Muslim', isi: '24 pelajaran berurutan: aqidah dasar, thaharah, shalat, puasa, adab.' },
+		{ n: '01', judul: 'Fondasi Muslim', isi: `24 pelajaran berurutan: aqidah dasar, thaharah, shalat, puasa, adab.${data.pelajaranTerbit ? ` ${data.pelajaranTerbit} pelajaran pertama sudah bisa dibaca.` : ''}` },
 		{ n: '02', judul: 'Ngaji Kitab Dasar', isi: "Safinatun Najah, 'Aqidatul 'Awam, dan Jurumiyah per bab." },
 		{ n: '03', judul: 'Hafalan Matan', isi: 'Menghafal matan pendek bait demi bait, dengan setoran.' },
 		{ n: '04', judul: 'Kajian Lanjut', isi: 'Fathul Qarib, Bidayatul Hidayah, sirah, dan Cari Isi Kitab.' }
-	];
+	]);
 
 	const faqs = [
 		{
@@ -209,7 +296,7 @@
 		},
 		{
 			question: 'Apa saja isi aplikasi SantriOnline?',
-			answer: "Di app.santrionline.com ada Perpustakaan Kitab yang bisa dibaca dan dicari isinya, Cari Isi Kitab dengan rujukan halaman, Mushaf Al-Qur'an, Ruang Belajar bertahap, Video, Susun Khutbah, dan Store. Lembaga juga bisa mengelola data santri, presensi, kurikulum kitab, halaqah, setoran hafalan, dan rapor."
+			answer: "Di app.santrionline.com ada Al-Qur'an per surat dan mushaf per halaman, Cari Ayat dengan Suara (bacakan potongan ayat, suratnya ketemu), permainan hafalan Susun Ayat, doa dan tata cara ibadah, Asmaul Husna, Perpustakaan Kitab yang bisa dibaca dan dicari isinya, Cari Isi Kitab dengan rujukan halaman, arsip Hasil Bahtsul Masail, Susun Khutbah, kursus gratis, video kajian, kisah nabi dan tokoh Islam, serta simulasi ibadah. Lembaga juga bisa mengelola data santri, presensi, kurikulum kitab, halaqah, setoran hafalan, dan rapor."
 		},
 		{
 			question: 'Apakah belajar di SantriOnline berbayar?',
@@ -311,7 +398,7 @@
 	<title>SantriOnline | Belajar Islam dari Nol & Aplikasi Pesantren, TPQ Gratis</title>
 	<meta
 		name="description"
-		content="Belajar Islam dari nol, bertahap dan gratis: video singkat, bacaan berdalil, kuis ringan. Plus aplikasi gratis untuk pondok pesantren, TPQ, dan rumah tahfidz."
+		content="Belajar Islam dari nol, gratis: bacaan berdalil, Al-Qur'an dengan cari ayat lewat suara, dan kitab pesantren. Plus aplikasi gratis untuk pondok dan TPQ."
 	/>
 	<meta name="keywords" content="belajar islam dari nol, belajar agama islam online gratis, tes tipe santri, santri online, aplikasi pondok pesantren gratis, aplikasi keuangan pondok pesantren gratis, aplikasi TPQ, aplikasi tahfidz, aplikasi raport madrasah diniyah, kitab kuning digital, hasil bahtsul masail NU" />
 	<meta name="author" content="SantriOnline" />
@@ -361,7 +448,7 @@
 					<div><b>Aplikasi SantriOnline</b><span>Yang bisa kamu buka hari ini</span></div>
 				</div>
 				<ul class="pr-daftar">
-					{#each FITUR.slice(0, 5) as f (f.judul)}
+					{#each FITUR_PRATINJAU as f (f.judul)}
 						<li>
 							<a href={f.href}>
 								<span class="pr-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.ikon} /></svg></span>
@@ -400,20 +487,27 @@
 		<div class="wrap">
 			<p class="kicker">Isi aplikasi</p>
 			<h2 id="judul-fitur" class="h2">Semua isi aplikasi, siap dibuka</h2>
-			<p class="lead">Daftar sekali dengan akun gratis, lalu semua fitur ini ada di satu tempat. Beberapa bisa langsung dibuka tanpa masuk.</p>
-			<ul class="kisi kisi-fitur">
-				{#each FITUR as f (f.judul)}
-					<li class="kartu fitur">
-						<span class="ik-kotak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.ikon} /></svg></span>
-						<div class="fitur-isi">
-							<h3>{f.judul}</h3>
-							<p>{f.isi}</p>
-							{#if f.bidang}<p class="bidang">{#each f.bidang as b (b)}<span>{b}</span>{/each}</p>{/if}
-							<a class="tautan" href={f.href}>{f.cta} <span aria-hidden="true">&rarr;</span></a>
-						</div>
-					</li>
-				{/each}
-			</ul>
+			<p class="lead">Daftar sekali dengan akun gratis, lalu semua fitur ini ada di satu tempat. Banyak yang bisa langsung dibuka tanpa masuk.</p>
+			{#each GRUP_FITUR as g (g.id)}
+				<div class="grup-fitur" id="fitur-{g.id}">
+					<h3 class="grup-judul">{g.judul}</h3>
+					<p class="grup-ringkas">{g.ringkas}</p>
+					<ul class="kisi kisi-fitur" class:kisi-fitur-4={g.kartu.length === 4}>
+						{#each g.kartu as f (f.judul)}
+							<li class="kartu fitur">
+								<span class="ik-kotak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.ikon} /></svg></span>
+								<div class="fitur-isi">
+									<h4>{f.judul}{#if f.lencana}<span class="lencana">{f.lencana}</span>{/if}</h4>
+									<p>{f.isi}</p>
+									{#if f.bidang}<p class="bidang">{#each f.bidang as b (b)}<span>{b}</span>{/each}</p>{/if}
+									<a class="tautan" href={f.href}>{f.cta} <span aria-hidden="true">&rarr;</span></a>
+								</div>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
+			<p class="fitur-semua"><a class="tb tb-garis" href="{appBaseUrl}/fitur">Lihat semua fitur di aplikasi <svg class="ik-s" viewBox="0 0 24 24" aria-hidden="true"><path d={IK.panah} /></svg></a></p>
 		</div>
 	</section>
 
@@ -1094,9 +1188,45 @@
 		gap: 16px;
 		align-items: flex-start;
 	}
-	.fitur h3,
 	.lembaga h3 {
 		margin-top: 0;
+	}
+	.fitur h4 {
+		margin: 0 0 6px;
+		font-size: 17px;
+		line-height: 1.3;
+		color: var(--ink);
+	}
+	.lencana {
+		display: inline-block;
+		margin-left: 8px;
+		padding: 2px 8px;
+		border-radius: 999px;
+		background: var(--hijau2);
+		color: #fff;
+		font-size: 11.5px;
+		font-weight: 800;
+		letter-spacing: 0.02em;
+		vertical-align: 2px;
+	}
+	.grup-fitur {
+		margin-top: 32px;
+	}
+	.grup-judul {
+		margin: 0;
+		font-size: 21px;
+		font-weight: 800;
+		line-height: 1.3;
+		color: var(--hijau);
+	}
+	.grup-ringkas {
+		margin: 4px 0 14px;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--muted);
+	}
+	.fitur-semua {
+		margin: 28px 0 0;
 	}
 	.fitur {
 		height: 100%;
@@ -1670,10 +1800,6 @@
 		.poster {
 			width: 112px;
 		}
-		/* 7 fitur: kartu pertama selebar dua kolom supaya kisi genap tanpa lubang. */
-		.kisi-fitur > :first-child {
-			grid-column: span 2;
-		}
 	}
 	@media (min-width: 900px) {
 		.bh section {
@@ -1725,15 +1851,15 @@
 		.ada-poster .desk {
 			grid-column: 2;
 		}
+		/* Grup 6 kartu: 3 kolom; grup 4 kartu: 4 kolom (tanpa lubang). */
 		.kisi-fitur {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.kisi-fitur-4 {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 		.fitur {
 			flex-direction: column;
-		}
-		.kisi-fitur > :first-child {
-			flex-direction: row;
-			gap: 20px;
 		}
 		.fitur .ik-kotak {
 			margin-bottom: 2px;

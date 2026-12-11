@@ -3,6 +3,7 @@
 import type { PageServerLoad } from './$types';
 import { muatKatalog, muatKitabPerBidang, type ItemKatalog } from '$lib/server/katalog';
 import { muatPenilaianApp } from '$lib/penilaian-app.js';
+import { pelajaranTerbit } from '$lib/server/belajar';
 
 const ringkas = (i: ItemKatalog) => ({
 	slug: i.slug,
@@ -30,6 +31,8 @@ export const load: PageServerLoad = async ({ platform, setHeaders }) => {
 		buku: ambil('buku').map(ringkas),
 		produk: ambil('produk').map(ringkas),
 		jumlahKitab,
+		// Jumlah pelajaran Fondasi Muslim yang sudah terbit (berkas di repo, bukan angka karangan).
+		pelajaranTerbit: pelajaranTerbit().length,
 		penilaian
 	};
 };

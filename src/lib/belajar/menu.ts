@@ -23,6 +23,9 @@ export const MENU_KATALOG: Tautan[] = [
 export const MENU_BELAJAR: Tautan[] = [
 	{ href: '/belajar', label: 'Fondasi Muslim', ket: 'Pelajaran bertahap dari nol' },
 	{ href: urlBahtsul('', 'menu'), label: 'Hasil Bahtsul Masail', ket: 'Keputusan Muktamar NU, LBM NU, dan pesantren' },
+	// Cari Ayat dengan Suara: tombol mikrofon di kotak cari /al-quran (app #722, tayang 10 Des 2026).
+	{ href: `${APP}/al-quran?utm_source=santrionline.com&utm_medium=menu&utm_campaign=cari-ayat-suara`, label: 'Cari Ayat dengan Suara', ket: 'Bacakan potongan ayat, suratnya ketemu' },
+	{ href: `${APP}/al-quran/susun-ayat?utm_source=santrionline.com&utm_medium=menu&utm_campaign=susun-ayat`, label: 'Susun Ayat', ket: 'Permainan hafalan Al-Qur\'an 30 juz' },
 	// Halaman pilar di aplikasi (fakta disalin dari judul/meta halaman app, dicek 200 untuk tamu, 4 Des 2026).
 	// Isra Mi'raj bersifat musiman: ganti atau hapus setelah 5 Januari 2027.
 	{ href: `${APP}/isra-miraj?utm_source=santrionline.com&utm_medium=menu&utm_campaign=isra-miraj`, label: "Isra Mi'raj 2027", ket: 'Selasa, 5 Januari 2027 (27 Rajab 1448 H)' },
@@ -66,6 +69,7 @@ export const FOOTER: { judul: string; lembaga?: boolean; tautan: Tautan[] }[] = 
 		judul: 'Bacaan Populer',
 		tautan: [
 			{ href: `${APP}/al-quran`, label: "Al-Qur'an" },
+			{ href: `${APP}/al-quran?utm_source=santrionline.com&utm_medium=footer&utm_campaign=cari-ayat-suara`, label: 'Cari Ayat dengan Suara' },
 			{ href: `${APP}/al-quran/yasin`, label: 'Surah Yasin' },
 			{ href: `${APP}/al-quran/al-kahfi`, label: 'Surah Al-Kahfi' },
 			{ href: `${APP}/al-quran/al-mulk`, label: 'Surah Al-Mulk' },

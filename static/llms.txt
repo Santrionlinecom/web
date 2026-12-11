@@ -39,6 +39,20 @@ Materi disusun berjenjang dari dasar, ditulis ringan dan sengaja tidak memberatk
 - [Tayammum](https://santrionline.com/belajar/3/tayammum)
 - [Video](https://santrionline.com/video): video pendek kajian fikih dan adab, kisah santri, sejarah Islam, dan panduan aplikasi. Bisa ditonton tanpa daftar.
 
+## Fitur keislaman di aplikasi
+
+Halaman publik di app.santrionline.com yang bisa dibuka tanpa akun, kecuali yang ditandai. Daftar lengkap per kategori ada di [halaman Fitur aplikasi](https://app.santrionline.com/fitur).
+
+- [Al-Qur'an per surat](https://app.santrionline.com/al-quran): 114 surat dengan teks Arab, latin, terjemah, dan tafsir ringkas per ayat.
+- **Cari Ayat dengan Suara** (baru, Desember 2026): di kotak cari halaman Al-Qur'an di atas, ketuk ikon mikrofon lalu bacakan potongan ayat; ayat yang paling mirip ditampilkan. Potongan ayat juga bisa diketik. Teks ayat yang tampil tetap teks mushaf apa adanya.
+- [Mushaf per halaman](https://app.santrionline.com/kitab/quran): membaca seperti mushaf cetak, per juz.
+- [Susun Ayat](https://app.santrionline.com/al-quran/susun-ayat): permainan hafalan Al-Qur'an 30 juz per halaman mushaf. Bermain perlu masuk dengan akun gratis.
+- [Doa, niat, dan tata cara ibadah](https://app.santrionline.com/ibadah): doa harian, niat, sholawat, istighotsah, doa khatmil Qur'an, wudhu sampai sholat, dengan rujukan kitab.
+- [Asmaul Husna](https://app.santrionline.com/asmaul-husna): 99 nama Allah dengan makna dari al-Maqshad al-Asna karya Imam al-Ghazali.
+- [Hadits Arbain](https://app.santrionline.com/hadits-arbain), [25 Nabi dan Rasul](https://app.santrionline.com/nabi), [Tokoh Islam](https://app.santrionline.com/tokoh), [Tanya Jawab Kitab](https://app.santrionline.com/tanya-kitab).
+- [Perpustakaan kitab](https://app.santrionline.com/kitab) dan [Cari Isi Kitab](https://app.santrionline.com/tanya) (perlu masuk; jawaban disertai kutipan kitab dan halamannya).
+- [Kursus gratis](https://app.santrionline.com/kursus) (perlu masuk), [Video kajian](https://app.santrionline.com/video), [Simulasi ibadah 3D](https://app.santrionline.com/simulasi).
+
 ## Hasil Bahtsul Masail
 
 Arsip hasil keputusan bahtsul masail (forum musyawarah ulama NU dan pesantren) ada di aplikasi dan **bisa dibaca publik tanpa akun**. Isinya rumusan forum apa adanya — pertanyaan, jawaban, dan rujukan kitab yang tercantum — dari Muktamar NU, Munas Alim Ulama, Konbes NU, LBM NU/PWNU, dan bahtsul masail pesantren. Jumlahnya bertambah; kutip angka dari halaman arsip, bukan dari berkas ini.
