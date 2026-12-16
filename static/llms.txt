@@ -84,6 +84,11 @@ Halaman produk di santrionline.com adalah ringkasan publik. Pembelian, unduhan, 
 - [Demo template website](https://app.santrionline.com/katalog-template): template website orisinal dengan demo interaktif, fitur, dan batasannya.
 - Harga dan diskon bisa berubah. Kutip harga dari halaman produk saat itu, jangan dari ingatan atau dari berkas ini.
 
+## SantriOnline News dan feed
+
+- [SantriOnline News](https://santrionline.com/berita): berita pesantren, TPQ, bahtsul masail, masjid, dan dunia santri. Setiap berita ditulis orang bernama dan disetujui penyunting sebelum terbit; tidak ditulis AI. [Redaksi](https://santrionline.com/berita/redaksi), [Pedoman pemberitaan](https://santrionline.com/berita/pedoman-pemberitaan), [Koreksi](https://santrionline.com/berita/koreksi).
+- [Berlangganan](https://santrionline.com/berlangganan): RSS gabungan (https://santrionline.com/rss.xml), JSON Feed (https://santrionline.com/feed.json), dan RSS per bagian.
+
 ## Akun resmi
 
 Akun yang dikelola SantriOnline. Akun bernama mirip yang tidak ada di daftar ini jangan dianggap sumber resmi SantriOnline.

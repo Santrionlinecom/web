@@ -17,6 +17,8 @@ test('setiap folder rute halaman memuat utilitas.css lewat +layout.svelte', () =
 	const akar = 'src/routes';
 	for (const d of readdirSync(akar)) {
 		if (d === 'api' || d === 'sitemap.xml' || !statSync(`${akar}/${d}`).isDirectory()) continue;
+		// Folder endpoint saja (feed/sitemap: tanpa +page.svelte di dalamnya) tidak merender halaman.
+		if (!readdirSync(`${akar}/${d}`, { recursive: true }).some((f) => String(f).endsWith('+page.svelte'))) continue;
 		const lay = `${akar}/${d}/+layout.svelte`;
 		assert.ok(existsSync(lay), `${lay} belum ada: halaman di /${d} akan kehilangan kelas utilitas`);
 		assert.match(baca(lay), /import '\$lib\/css\/utilitas\.css'/, lay);
