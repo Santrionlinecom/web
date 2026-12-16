@@ -2,7 +2,8 @@
 // ber-UTM, tanpa halaman cermin di web. Data dari scripts/sync-bahtsul.mjs.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { sep } from 'node:path';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const data = JSON.parse(read('src/lib/data/bahtsul.json'));
@@ -34,7 +35,9 @@ test('tautan bahtsul langsung ke aplikasi dengan UTM santrionline.com/bahtsul', 
 	assert.match(lib, /utm_source=santrionline\.com&utm_medium=\$\{permukaan\}&utm_campaign=bahtsul/);
 	assert.match(lib, /'beranda' \| 'menu' \| 'footer'/);
 	// Tidak ada halaman cermin keputusan di web (cermin tipis tidak dirayapi Google).
-	assert.ok(!existsSync(new URL('../src/routes/bahtsul-masail', import.meta.url)));
+	// Satu-satunya isi /bahtsul-masail di web: endpoint feed rss.xml (cermin feed app, bukan halaman).
+	const dirBm = new URL('../src/routes/bahtsul-masail/', import.meta.url);
+	if (existsSync(dirBm)) assert.deepEqual(readdirSync(dirBm, { recursive: true }).map(String).sort(), ['rss.xml', 'rss.xml/+server.ts'].map((p) => p.replace('/', sep)).sort());
 	assert.ok(!existsSync(new URL('../src/routes/bahtsul', import.meta.url)));
 });
 
@@ -51,7 +54,7 @@ test('beranda: blok Hasil Bahtsul Masail di area keislaman, sebelum rak dan kete
 		assert.ok(home.includes(f), f);
 	// Judul halaman lama tetap (tidak mengkanibal kata kunci beranda).
 	assert.match(home, /<title>SantriOnline \| Belajar Islam dari Nol & Aplikasi Pesantren, TPQ Gratis<\/title>/);
-	assert.match(home, /'@type': 'ItemList',\n\t+'@id': 'https:\/\/santrionline\.com\/#bahtsul-masail'/);
+	assert.match(home, /'@type': 'ItemList',\r?\n\t+'@id': 'https:\/\/santrionline\.com\/#bahtsul-masail'/);
 });
 
 test('menu Belajar dan footer Bacaan Populer memuat Bahtsul Masail, tautan lama tetap', () => {

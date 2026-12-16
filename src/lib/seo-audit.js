@@ -102,6 +102,11 @@ export function aturanHalaman(path) {
 		jenis = 'literasi';
 		wajib.push(['Article']);
 	}
+	// Detail SantriOnline News (/berita/<slug>, bukan halaman statis redaksi) wajib NewsArticle.
+	if (seg[0] === 'berita' && seg.length === 2 && !['redaksi', 'pedoman-pemberitaan', 'koreksi'].includes(seg[1])) {
+		jenis = 'berita-detail';
+		wajib.push(['NewsArticle']);
+	}
 	if (seg[0] === 'fitur') jenis = 'fitur';
 	if (seg[0]?.startsWith('aplikasi-')) jenis = 'aplikasi';
 	if (seg[0] === 'belajar') jenis = seg.length === 1 ? 'belajar' : 'belajar-pelajaran';

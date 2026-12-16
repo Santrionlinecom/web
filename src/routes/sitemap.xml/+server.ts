@@ -7,6 +7,8 @@ import { FITUR_LEMBAGA } from '$lib/fitur-lembaga';
 import { HALAMAN_APLIKASI } from '$lib/halaman-aplikasi';
 import { pelajaranTerbit } from '$lib/server/belajar';
 import { GLOBAL_TERBIT, PATH as PATH_GLOBAL } from '$lib/global-ebook.js';
+import { semuaBerita } from '$lib/server/berita';
+import { KATEGORI } from '$lib/berita/aturan.js';
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const ASAL = 'https://santrionline.com';
@@ -25,6 +27,12 @@ const PAGES = [
 	{ path: '/tentang', changefreq: 'monthly', priority: '0.6' },
 	{ path: '/kontak', changefreq: 'yearly', priority: '0.4' },
 	{ path: '/kebijakan-privasi', changefreq: 'yearly', priority: '0.3' },
+	// SantriOnline News: indeks + halaman transparansi redaksi + daftar feed.
+	{ path: '/berita', changefreq: 'daily', priority: '0.8' },
+	{ path: '/berita/redaksi', changefreq: 'yearly', priority: '0.4' },
+	{ path: '/berita/pedoman-pemberitaan', changefreq: 'yearly', priority: '0.4' },
+	{ path: '/berita/koreksi', changefreq: 'monthly', priority: '0.3' },
+	{ path: '/berlangganan', changefreq: 'yearly', priority: '0.4' },
 	...HALAMAN_APLIKASI.map((h) => ({ path: h.path, changefreq: 'monthly', priority: '0.9' })),
 	...FITUR_LEMBAGA.map((f) => ({ path: `/fitur/${f.slug}`, changefreq: 'monthly', priority: '0.8' })),
 	// Ebook /global (EN) + /global/id (ID): masuk sitemap hanya setelah pemilik menyetujui (GLOBAL_TERBIT).
@@ -55,7 +63,13 @@ export const GET: RequestHandler = async ({ platform }) => {
 	const katalog = JENIS_KATALOG.filter((j) => j === 'semua' || rak.some((r) => r.id === j)).map((j) =>
 		url(`/katalog/${j}`, BUILD_DATE, 'daily', '0.8')
 	);
-	const urls = [...PAGES.map((p) => url(p.path, BUILD_DATE, p.changefreq, p.priority)), ...katalog, ...detail].join('\n');
+	// Berita terbit (lastmod = diperbarui/terbit) + kategori yang berisi saja (kategori kosong noindex).
+	const berita = semuaBerita();
+	const urlBerita = [
+		...KATEGORI.filter((k) => berita.some((b) => b.kategori.slug === k.slug)).map((k) => url(`/berita/kategori/${k.slug}`, BUILD_DATE, 'daily', '0.6')),
+		...berita.map((b) => url(b.href, (b.diperbarui ?? b.tanggal_terbit).slice(0, 10), 'weekly', '0.7'))
+	];
+	const urls = [...PAGES.map((p) => url(p.path, BUILD_DATE, p.changefreq, p.priority)), ...katalog, ...urlBerita, ...detail].join('\n');
 	const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 	return new Response(body, {
 		headers: {

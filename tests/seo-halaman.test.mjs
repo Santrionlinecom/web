@@ -259,7 +259,8 @@ test('tautan internal di semua halaman tidak mengarah ke URL 404', async () => {
 			continue;
 		}
 		if (/\.[a-z0-9]{2,5}$/i.test(p)) {
-			if (!existsSync(join(root, 'static', p))) rusak.push(`${p} (berkas statis tidak ada)`);
+			// Feed/sitemap (/rss.xml, /berita/rss.xml, …) adalah endpoint +server.ts, bukan berkas statis.
+			if (!existsSync(join(root, 'static', p)) && !existsSync(join(root, 'src/routes', p, '+server.ts'))) rusak.push(`${p} (berkas statis/endpoint tidak ada)`);
 			continue;
 		}
 		if (!cocokkanRute(p)) {

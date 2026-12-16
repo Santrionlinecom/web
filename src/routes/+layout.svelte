@@ -14,7 +14,7 @@
 	// (katalog: audit 21 Okt 2026, 206 halaman kitab sebelumnya tanpa navigasi situs).
 	// Halaman lama (lembaga, aplikasi-*, fitur, literasi, tentang, invoice)
 	// masih punya header sendiri; dibiarkan utuh supaya SEO-nya tidak berubah.
-	const RUTE_BARU = ['/belajar', '/tipe-santri', '/video', '/katalog'];
+	const RUTE_BARU = ['/belajar', '/tipe-santri', '/video', '/katalog', '/berita', '/berlangganan'];
 	const situsBaru = $derived(
 		page.url.pathname === '/' || RUTE_BARU.some((r) => page.url.pathname === r || page.url.pathname.startsWith(r + '/'))
 	);
@@ -38,6 +38,9 @@
 <svelte:head>
 	<link rel="icon" type="image/png" href={favicon} />
 	<link rel="apple-touch-icon" href={favicon} />
+	<!-- Autodiscovery feed gabungan (berita + aplikasi); daftar lengkap di /berlangganan. -->
+	<link rel="alternate" type="application/rss+xml" title="SantriOnline (RSS)" href="https://santrionline.com/rss.xml" />
+	<link rel="alternate" type="application/feed+json" title="SantriOnline (JSON Feed)" href="https://santrionline.com/feed.json" />
 </svelte:head>
 {#if situsBaru}
 	<div class="sb">
