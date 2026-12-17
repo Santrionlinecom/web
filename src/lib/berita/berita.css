@@ -212,12 +212,119 @@
 .sb .brt-kartu .tag {
 	align-self: flex-start;
 }
-.sb .brt-teks ol,
-.sb .brt-teks ul {
+/* Daftar: preflight Tailwind (utilitas.css) mereset list-style & padding, jadi penanda dipasang eksplisit. */
+.sb .brt-teks ul,
+.sb .brt-panel ul,
+.sb .brt-kotak ul {
+	list-style: disc;
+	margin: 8px 0 14px;
+	padding-left: 20px;
+}
+.sb .brt-teks ol {
+	list-style: decimal;
+	margin: 8px 0 14px;
 	padding-left: 22px;
 }
-.sb .brt-teks li {
+.sb .brt-teks li,
+.sb .brt-panel li,
+.sb .brt-kotak li {
 	margin: 6px 0;
+	padding-left: 2px;
+}
+.sb .brt-teks li::marker,
+.sb .brt-panel li::marker,
+.sb .brt-kotak li::marker {
+	color: var(--g2);
+}
+/* Langkah bernomor (alur telaah, cara berlangganan): lingkaran nomor, teks rata kiri. */
+.sb .brt-teks ol.brt-langkah {
+	list-style: none;
+	counter-reset: langkah;
+	padding-left: 0;
+	margin: 12px 0 18px;
+	display: grid;
+	gap: 12px;
+}
+.sb .brt-teks ol.brt-langkah > li {
+	counter-increment: langkah;
+	position: relative;
+	margin: 0;
+	padding: 2px 0 0 42px;
+	min-height: 30px;
+}
+.sb .brt-teks ol.brt-langkah > li::before {
+	content: counter(langkah);
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 30px;
+	height: 30px;
+	border-radius: 999px;
+	background: var(--g);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 30px;
+	text-align: center;
+}
+.sb .brt-teks ul.brt-feed {
+	list-style: none;
+	padding: 0;
+	margin: 12px 0 18px;
+}
+.sb .brt-teks ul.brt-feed > li {
+	margin: 0;
+	padding: 14px 16px;
+}
+.sb .brt-salin {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 4px;
+}
+.sb .brt-salin-url {
+	flex: 1 1 100%;
+	width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--cream);
+	color: var(--g3);
+	font: 600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	resize: none;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	word-break: break-all;
+	white-space: pre-wrap;
+	field-sizing: content;
+}
+.sb .brt-salin-url:focus {
+	outline: 2px solid var(--g2);
+	outline-offset: 1px;
+}
+.sb .brt-salin .btn {
+	min-height: 44px;
+	flex: 0 0 auto;
+}
+.sb .brt-salin-pesan {
+	flex-basis: 100%;
+	font-size: 13px;
+	color: #92400e;
+}
+.sb .brt-salin-pesan:empty {
+	display: none;
+}
+.sb .brt-salin-pesan.ok {
+	color: var(--ink2);
+	font-weight: 700;
+}
+.sb .brt-feed .brt-buka {
+	justify-self: start;
+	font-size: 14px;
+	padding: 4px 0;
 }
 .sb .brt-sr {
 	position: absolute;

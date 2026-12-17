@@ -42,7 +42,7 @@
 			</ul>
 			<p>SantriOnline News bukan perusahaan pers yang terverifikasi Dewan Pers. Kami memakai Pedoman Pemberitaan Media Siber sebagai acuan kerja; lihat <a href="/berita/pedoman-pemberitaan">pedoman pemberitaan</a> kami.</p>
 			<h2>Alur telaah naskah</h2>
-			<ol>
+			<ol class="brt-langkah">
 				<li><b>Draf</b> — penulis menyiapkan naskah dengan narasumber atau dokumen yang bisa dicek. Draf disimpan privat, tidak tampil di situs.</li>
 				<li><b>Telaah</b> — naskah diajukan ke penyunting. Penyunting memeriksa fakta, sumber, dan kepatutan bahasa.</li>
 				<li><b>Ditolak atau disetujui</b> — naskah yang belum layak dikembalikan dengan alasan. Persetujuan dicatat dengan nama penyunting dan sidik isi; perubahan sesudah disetujui wajib ditelaah ulang.</li>
