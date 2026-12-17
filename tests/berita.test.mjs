@@ -233,7 +233,7 @@ test('feed: JSON Feed aplikasi disaring (host tetap, https), dedup, sanitasi, ta
 	assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;|apos;)/);
 	assert.doesNotMatch(xml, /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/);
 	assert.equal((xml.match(/<pubDate>/g) ?? []).length, 1, 'butir tanpa tanggal tidak diberi pubDate');
-	const g = gabungkan([{ ...it[0], sumber: 'berita' }], it);
+	const g = gabungkan([[{ ...it[0], sumber: 'berita' }], it]);
 	assert.equal(g.length, 2);
 });
 

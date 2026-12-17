@@ -10,6 +10,7 @@ import {
 	TIPE_RSS,
 	ambilFeedApp,
 	gabungkan,
+	BATAS_ITEM_BERITA,
 	keJsonFeed,
 	keRss,
 	responsGagal,
@@ -39,7 +40,8 @@ export async function feedGabungan(format: 'rss' | 'json', ambil: typeof fetch):
 	const berita = semuaBerita().map(keItemFeed);
 	const app = await ambilFeedApp('semua', ambil);
 	if (!app.ok && !berita.length) return responsGagal(app.galat);
-	const item = gabungkan(berita, app.ok ? app.item : []);
+	// Berita dulu (menang saat dedup) dengan ruang sendiri, lalu SELURUH butir app; potong sesudah gabung.
+	const item = gabungkan([berita.slice(0, BATAS_ITEM_BERITA), app.ok ? app.item : []]);
 	const meta = {
 		judul: 'SantriOnline',
 		link: `${ASAL}/`,

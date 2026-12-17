@@ -21,7 +21,14 @@ export const BAGIAN_APP = {
 /** Path JSON Feed di aplikasi (kontrak agen app). @param {BagianApp | 'semua'} bagian */
 export const pathFeedApp = (bagian) => (bagian === 'semua' ? '/feed.json' : `/${bagian}/feed.json`);
 
-export const BATAS_ITEM = 50;
+// Batas dipisah per tahap supaya tidak ada pemotongan sebelum digabung (regresi PR #82: batas 50
+// di normalkan + gabungkan membuang kitab/bahtsul tanpa tanggal). App saat ini 120 butir (30/kanal).
+/** Maks butir yang diterima dari SATU JSON Feed app. */
+export const BATAS_ITEM_APP = 250;
+/** Ruang khusus berita di feed gabungan, di luar jatah app. */
+export const BATAS_ITEM_BERITA = 100;
+/** Maks butir feed gabungan /rss.xml & /feed.json = seluruh jatah app + ruang berita. */
+export const BATAS_ITEM_GABUNGAN = BATAS_ITEM_APP + BATAS_ITEM_BERITA;
 const BATAS_BYTE = 2_000_000;
 const BATAS_MS = 6000;
 
@@ -40,8 +47,14 @@ export const escXml = (t) =>
 	String(t).replace(RE_TIDAK_SAH_XML, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
 /**
- * URL kanonis untuk dedup & validasi: https, host persis `hostDiizinkan`, tanpa kredensial,
- * tanpa fragmen dan tanpa parameter utm_*. null bila tidak memenuhi.
+ * Parameter pelacak yang dibuang. SELAIN ini semua query dipertahankan karena bisa jadi identitas
+ * halaman (mis. /video?v=<slug> di app: 30 video berbeda hanya dibedakan ?v=).
+ */
+export const RE_PARAM_PELACAK = /^(utm_[a-z0-9_]*|fbclid|gclid|gclsrc|dclid|gbraid|wbraid|msclkid|yclid|twclid|ttclid|igshid|mc_cid|mc_eid|_ga|_gl|_hsenc|_hsmi|mkt_tok|ref_src)$/i;
+
+/**
+ * URL kanonis untuk validasi & tampilan: https, host persis `hostDiizinkan`, tanpa kredensial/port,
+ * tanpa fragmen, tanpa parameter PELACAK; parameter identitas (mis. ?v=) TETAP. null bila gagal.
  * @param {unknown} v @param {string[]} hostDiizinkan
  */
 export function urlKanonis(v, hostDiizinkan) {
@@ -54,8 +67,27 @@ export function urlKanonis(v, hostDiizinkan) {
 	}
 	if (u.protocol !== 'https:' || u.username || u.password || u.port || !hostDiizinkan.includes(u.hostname)) return null;
 	u.hash = '';
-	for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k)) u.searchParams.delete(k);
+	for (const k of [...new Set(u.searchParams.keys())]) if (RE_PARAM_PELACAK.test(k)) u.searchParams.delete(k);
 	return u.toString();
+}
+
+/**
+ * Kunci dedup: URL tanpa fragmen & pelacak, query diurutkan, garis miring akhir path diabaikan.
+ * Dua URL hanya sama bila parameter identitasnya sama (?v=a ≠ ?v=b; ?v=a&utm_x=1 = ?v=a).
+ * @param {string} url
+ */
+export function kunciUrl(url) {
+	let u;
+	try {
+		u = new URL(url);
+	} catch {
+		return url;
+	}
+	u.hash = '';
+	for (const k of [...new Set(u.searchParams.keys())]) if (RE_PARAM_PELACAK.test(k)) u.searchParams.delete(k);
+	u.searchParams.sort();
+	const path = u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : u.pathname;
+	return `${u.protocol}//${u.host.toLowerCase()}${path}${u.search}`;
 }
 
 /** @param {unknown} v */
@@ -88,8 +120,8 @@ export function normalkanJsonFeedApp(json) {
 		if (!it || typeof it !== 'object') continue;
 		const url = urlKanonis(it.url ?? it.id, host);
 		const title = bersih(it.title, 200);
-		if (!url || !title || lihat.has(url)) continue;
-		lihat.add(url);
+		if (!url || !title || lihat.has(kunciUrl(url))) continue;
+		lihat.add(kunciUrl(url));
 		const gambar = urlKanonis(it.image, ['app.santrionline.com', 'files.santrionline.com', 'santrionline.com']);
 		out.push({
 			id: url,
@@ -101,7 +133,7 @@ export function normalkanJsonFeedApp(json) {
 			image: gambar,
 			sumber: 'app'
 		});
-		if (out.length >= BATAS_ITEM) break;
+		if (out.length >= BATAS_ITEM_APP) break;
 	}
 	return out;
 }
@@ -132,22 +164,30 @@ export async function ambilFeedApp(bagian, ambil = fetch) {
 }
 
 /**
- * Gabung beberapa daftar: dedup per URL kanonis (yang pertama menang), urut terbaru dulu
- * (tanpa tanggal di belakang), dipotong BATAS_ITEM.
- * @param {...ItemFeed[]} daftar
+ * Gabung beberapa daftar: dedup per kunciUrl (query identitas dipertahankan; yang pertama menang),
+ * urut terbaru dulu; butir tanpa tanggal di belakang dengan urutan sumber tetap (pembanding stabil,
+ * tidak pernah NaN). Dipotong `batas` hanya SESUDAH digabung.
+ * @param {ItemFeed[][]} daftar @param {number} [batas]
  */
-export function gabungkan(...daftar) {
+export function gabungkan(daftar, batas = BATAS_ITEM_GABUNGAN) {
 	const lihat = new Set();
 	/** @type {ItemFeed[]} */
 	const out = [];
 	for (const it of daftar.flat()) {
-		const k = it.url.replace(/[?#].*$/, '').replace(/\/$/, '');
+		const k = kunciUrl(it.url);
 		if (lihat.has(k)) continue;
 		lihat.add(k);
 		out.push(it);
 	}
-	const w = (/** @type {ItemFeed} */ x) => (x.date_published ? Date.parse(x.date_published) : -Infinity);
-	return out.sort((a, b) => w(b) - w(a)).slice(0, BATAS_ITEM);
+	const urut = out.map((it, i) => {
+		const t = it.date_published ? Date.parse(it.date_published) : NaN;
+		return { it, i, t: Number.isNaN(t) ? null : t };
+	});
+	urut.sort((a, b) => {
+		if (a.t === null || b.t === null) return a.t === b.t ? a.i - b.i : a.t === null ? 1 : -1;
+		return b.t - a.t || a.i - b.i;
+	});
+	return urut.slice(0, batas).map((x) => x.it);
 }
 
 /** RFC 822 untuk RSS pubDate. @param {string} iso */
