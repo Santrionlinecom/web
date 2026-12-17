@@ -11,7 +11,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cocokkanRute, muatModul, renderHalaman, tutup } from './helpers/render-halaman.mjs';
 import { auditHtml, ambilJsonLd, nodeSchema } from '../src/lib/seo-audit.js';
-import { KATEGORI, masalahIsi, teksSidik, SLUG_TERLARANG } from '../src/lib/berita/aturan.js';
+import { KATEGORI, masalahIsi, teksSidik, SLUG_TERLARANG, JENIS_GAMBAR } from '../src/lib/berita/aturan.js';
+import { keteranganGambar } from '../src/lib/berita/format.js';
 import { ambilFeedApp, gabungkan, keRss, normalkanJsonFeedApp, urlKanonis } from '../src/lib/feed.js';
 import { DAFTAR_FEED } from '../src/lib/daftar-feed.js';
 import { validasiRepo, isoWib } from '../scripts/redaksi.mjs';
@@ -58,6 +59,27 @@ test('aturan: isi diperiksa (penulis manusia, sumber, tag berbahaya) dan sidik k
 	assert.ok(m.some((x) => /isi \d+ kata/.test(x)));
 	assert.equal(teksSidik(data, 'a\r\nb  \r\n'), teksSidik(data, 'a\nb\n'));
 	assert.notEqual(teksSidik(data, 'a'), teksSidik({ ...data, judul: data.judul + '!' }, 'a'));
+});
+
+test('aturan: gambar wajib berjenis foto/ilustrasi; AI tidak boleh tampil sebagai foto kejadian', () => {
+	const dasar = { slug: 'uji', judul: 'Judul cukup panjang untuk uji', ringkas: 'r'.repeat(80), kategori: 'kabar-tpq', penulis: 'Nama Penulis', sumber: [{ nama: 'Panitia' }] };
+	const isi = 'kata '.repeat(90);
+	const g = (x) => masalahIsi({ ...dasar, gambar: { url: 'https://files.santrionline.com/berita/a.jpg', alt: 'Kitab di atas rehal kayu', kredit: 'Pondok Contoh', ...x } }, isi);
+	assert.deepEqual(JENIS_GAMBAR, ['foto', 'ilustrasi']);
+	assert.ok(g({}).some((x) => /gambar\.jenis wajib/.test(x)), 'jenis kosong ditolak');
+	assert.deepEqual(g({ jenis: 'foto', kredit: 'Dokumentasi Pondok Contoh (dengan izin)' }), []);
+	assert.ok(g({ jenis: 'foto', kredit: 'Ilustrasi AI (ChatGPT)' }).some((x) => /buatan AI tidak boleh berjenis foto/.test(x)));
+	assert.ok(g({ jenis: 'foto', kredit: 'SantriOnline', alt: 'Gambar Gemini kitab' }).some((x) => /buatan AI/.test(x)));
+	assert.deepEqual(g({ jenis: 'ilustrasi', kredit: 'Ilustrasi AI (ChatGPT), SantriOnline' }), []);
+	assert.ok(g({ jenis: 'ilustrasi', kredit: 'SantriOnline', alt: 'Foto suasana wisuda' }).some((x) => /seperti foto kejadian/.test(x)));
+	// sidik naskah lama tanpa `jenis` tidak berubah; menambah `jenis` mengubah sidik (perlu setuju ulang)
+	const lama = { ...dasar, gambar: { url: 'https://x.example/a.jpg', alt: 'abcde', kredit: 'K' } };
+	assert.equal(teksSidik(lama, 'a'), teksSidik({ ...lama, gambar: { ...lama.gambar } }, 'a'));
+	assert.doesNotMatch(teksSidik(lama, 'a'), /jenis/);
+	assert.notEqual(teksSidik(lama, 'a'), teksSidik({ ...lama, gambar: { ...lama.gambar, jenis: 'ilustrasi' } }, 'a'));
+	assert.equal(keteranganGambar({ alt: 'Kitab di rehal', kredit: 'Ilustrasi AI (ChatGPT), SantriOnline', jenis: 'ilustrasi' }), 'Kitab di rehal · Ilustrasi, bukan foto kejadian: Ilustrasi AI (ChatGPT), SantriOnline');
+	assert.equal(keteranganGambar({ alt: 'Santri khataman', kredit: 'Pondok Contoh', jenis: 'foto' }), 'Santri khataman · Foto: Pondok Contoh');
+	assert.equal(keteranganGambar(null), '');
 });
 
 test('repo: gerbang validasi lolos untuk naskah terbit yang ada (atau kosong)', () => {

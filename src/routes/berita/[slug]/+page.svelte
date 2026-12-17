@@ -5,7 +5,7 @@
 	import KartuBerita from '$lib/components/berita/KartuBerita.svelte';
 	import { ogWeb } from '$lib/og-gambar.js';
 	import { ASAL, graf, penerbit, rapikanDeskripsi, remah } from '$lib/seo.js';
-	import { tanggalPanjang } from '$lib/berita/format.js';
+	import { keteranganGambar, tanggalPanjang } from '$lib/berita/format.js';
 
 	let { data } = $props();
 	const b = $derived(data.berita);
@@ -76,9 +76,9 @@
 			</p>
 		</div>
 		{#if b.gambar}
-			<figure>
+			<figure data-jenis-gambar={b.gambar.jenis}>
 				<img src={b.gambar.url} alt={b.gambar.alt} loading="eager" decoding="async" width="1200" height="675" />
-				<figcaption>{b.gambar.alt} · Foto: {b.gambar.kredit}</figcaption>
+				<figcaption>{keteranganGambar(b.gambar)}</figcaption>
 			</figure>
 		{/if}
 		<div class="brt-isi">{@html b.html}</div>

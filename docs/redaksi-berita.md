@@ -57,10 +57,11 @@ ringkas: Santri kelas tahfidz Pondok Contoh mengikuti khataman bersama wali sant
 kategori: kabar-pesantren
 penulis: Nama Penulis
 lokasi: Kota Batu
-gambar:            # opsional; wajib https + alt + kredit/izin
+gambar:            # opsional; wajib https + alt + kredit/izin + jenis
   url: https://files.santrionline.com/berita/khataman.jpg
   alt: Santri membaca Al-Qur'an di serambi masjid pondok
   kredit: Dokumentasi Pondok Contoh (dengan izin)
+  jenis: foto       # foto = foto kejadian asli; ilustrasi = gambar buatan/AI
 sumber:
   - nama: Panitia khataman Pondok Contoh
     url: ""        # opsional, https
@@ -68,6 +69,22 @@ sumber:
 
 Isi berupa Markdown. HTML mentah selalu di-escape; `<script>/<iframe>/<style>` dan tautan
 `javascript:` ditolak validator; gambar sisipan tidak dirender (pakai `gambar` di frontmatter).
+
+### Standar gambar berita: foto vs ilustrasi
+
+- `jenis: foto` hanya untuk foto kejadian asli dari pemilik/pemberi izin yang disebut di `kredit`.
+  Validator menolak `jenis: foto` bila kredit/alt menyebut AI (ChatGPT, GPT, Gemini, Midjourney, dll.).
+- Gambar buatan AI atau desain = `jenis: ilustrasi`. Halaman menampilkan keterangan
+  "Ilustrasi, bukan foto kejadian: <kredit>". Contoh kredit: `Ilustrasi AI (ChatGPT), SantriOnline`.
+  `alt` ilustrasi menggambarkan isi gambar, tidak diawali "Foto/Dokumentasi/Suasana".
+- Ilustrasi berita tidak boleh meniru peristiwa yang diberitakan (tanpa orang nyata, kerumunan,
+  wajah santri, tokoh agama, papan nama lembaga, logo pihak lain, kaligrafi tiruan). Pakai benda/
+  suasana simbolik (kitab di rehal, lengkung masjid, lentera), tanpa teks selain judul pendek Latin.
+- Brief ke generator hanya deskripsi visual pendek; isi berita, nama orang, dan teks Arab tidak dikirim.
+- Ukuran 16:9, lebar nyata minimal 1200 px (disarankan 1600x900 atau 1280x720) tanpa diperbesar
+  dari gambar kecil, sesuai syarat `max-image-preview:large`. Periksa sebelum unggah, misalnya
+  `python3 -c "from PIL import Image; print(Image.open('x.jpg').size)"`.
+- Periksa visual sebelum terbit: tidak ada orang/wajah, tidak ada huruf Arab tiruan, judul terbaca benar.
 
 ## Menerbitkan lewat Git (wajib PR)
 

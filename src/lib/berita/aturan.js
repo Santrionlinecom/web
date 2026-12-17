@@ -30,6 +30,14 @@ export const SLUG_TERLARANG = ['kategori', 'redaksi', 'pedoman-pemberitaan', 'ko
 export const STATUS_PRIVAT = ['draf', 'review', 'ditolak', 'disetujui'];
 export const STATUS_TERBIT = 'terbit';
 
+/**
+ * Jenis gambar utama berita. `foto` = foto kejadian asli (pemilik/izin di kredit).
+ * `ilustrasi` = gambar buatan (AI atau desain), ditandai jelas sebagai ilustrasi agar tidak
+ * dikira foto kejadian. Gambar buatan AI tidak boleh berjenis `foto`.
+ */
+export const JENIS_GAMBAR = ['foto', 'ilustrasi'];
+const RE_GENERATOR_AI = /\b(ai|a\.i\.|kecerdasan buatan|chatgpt|gpt|gemini|imagen|midjourney|dall-?e|stable diffusion|firefly|leonardo|flux|qwen)\b/i;
+
 export const BATAS = { judulMin: 15, judulMaks: 110, ringkasMin: 70, ringkasMaks: 220, isiMinKata: 80 };
 
 const RE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -59,7 +67,10 @@ const httpsValid = (v) => {
  * @param {Record<string, any>} data @param {string} isi
  */
 export function teksSidik(data, isi) {
-	const g = data.gambar ? { url: teks(data.gambar.url), alt: teks(data.gambar.alt), kredit: teks(data.gambar.kredit) } : null;
+	// `jenis` hanya ikut disidik bila diisi, supaya sidik naskah lama tanpa `jenis` tidak berubah.
+	const g = data.gambar
+		? { url: teks(data.gambar.url), alt: teks(data.gambar.alt), kredit: teks(data.gambar.kredit), ...(data.gambar.jenis != null ? { jenis: teks(data.gambar.jenis) } : {}) }
+		: null;
 	const sumber = Array.isArray(data.sumber) ? data.sumber.map((s) => ({ nama: teks(s?.nama), url: teks(s?.url) })) : [];
 	return JSON.stringify({
 		slug: teks(data.slug),
@@ -99,6 +110,12 @@ export function masalahIsi(data, isi) {
 		if (!httpsValid(data.gambar?.url)) m.push('gambar.url harus https');
 		if (teks(data.gambar?.alt).length < 5) m.push('gambar.alt wajib (≥ 5 karakter)');
 		if (teks(data.gambar?.kredit).length < 2) m.push('gambar.kredit wajib (pemilik/izin foto)');
+		const jenis = teks(data.gambar?.jenis);
+		if (!JENIS_GAMBAR.includes(jenis)) m.push(`gambar.jenis wajib salah satu: ${JENIS_GAMBAR.join(', ')} (ilustrasi tidak boleh tampil sebagai foto)`);
+		if (jenis === 'foto' && RE_GENERATOR_AI.test(`${teks(data.gambar?.kredit)} ${teks(data.gambar?.alt)}`))
+			m.push('gambar buatan AI tidak boleh berjenis foto; pakai jenis: ilustrasi');
+		if (jenis === 'ilustrasi' && /^(foto|dokumentasi|suasana)\b/i.test(teks(data.gambar?.alt)))
+			m.push('gambar.alt ilustrasi tidak boleh ditulis seperti foto kejadian (foto/dokumentasi/suasana ...)');
 	}
 	if (!Array.isArray(data.sumber) || data.sumber.length === 0) m.push('sumber wajib minimal satu (narasumber/dokumen yang bisa dicek)');
 	else
