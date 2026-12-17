@@ -47,7 +47,11 @@
 			berhasil = false;
 		}
 		if (berhasil) lapor('Alamat tersalin.', 'ok');
-		else lapor('Salin manual: alamat sudah ditandai, tekan lama lalu pilih Salin.', 'manual');
+		else {
+			lapor('Salin manual: alamat sudah ditandai, tekan lama lalu pilih Salin.', 'manual');
+			// Sebagian browser HP mengembalikan fokus ke tombol sesudah klik; tandai ulang di frame berikutnya.
+			requestAnimationFrame(tandai);
+		}
 	}
 </script>
 
