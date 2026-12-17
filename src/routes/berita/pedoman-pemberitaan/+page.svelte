@@ -41,6 +41,7 @@
 			<p>Rubrik Bahtsul Masail melaporkan keputusan forum apa adanya dengan menyebut forum, tanggal, dan dokumen rujukannya. Redaksi tidak membuat atau mengubah jawaban hukum; teks keputusan dikutip dari dokumen forum.</p>
 			<h2>5. Foto dan karya pihak lain</h2>
 			<p>Foto wajib mencantumkan pemilik atau pemberi izin. Kutipan karya pihak lain disertai sumber.</p>
+			<p>Gambar buatan (termasuk buatan AI) hanya dipakai sebagai ilustrasi dan selalu diberi label "Ilustrasi, bukan foto kejadian". Ilustrasi tidak menggambarkan orang nyata, tokoh agama, atau peristiwa seolah-olah terjadi, dan tidak memuat kaligrafi tiruan.</p>
 			<h2>6. Konflik kepentingan</h2>
 			<p>Rubrik Kabar SantriOnline memuat pengumuman tentang layanan SantriOnline sendiri dan ditandai jelas sebagai kabar dari pengelola. Konten bersponsor, bila kelak ada, diberi label sponsor.</p>
 			<h2>7. Koreksi dan hak jawab</h2>

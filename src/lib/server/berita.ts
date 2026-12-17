@@ -23,7 +23,7 @@ export interface Berita {
 	lokasi: string | null;
 	tanggal_terbit: string;
 	diperbarui: string | null;
-	gambar: { url: string; alt: string; kredit: string } | null;
+	gambar: { url: string; alt: string; kredit: string; jenis: 'foto' | 'ilustrasi' } | null;
 	sumber: { nama: string; url: string | null }[];
 	koreksi: { tanggal: string; catatan: string }[];
 	html: string;
@@ -79,7 +79,9 @@ export function bacaBerita(berkas: Record<string, string>, sekarang = Date.now()
 			lokasi: data.lokasi ? String(data.lokasi).trim() : null,
 			tanggal_terbit: data.tanggal_terbit,
 			diperbarui: isoValid(data.diperbarui) ? data.diperbarui : null,
-			gambar: data.gambar ? { url: data.gambar.url, alt: String(data.gambar.alt), kredit: String(data.gambar.kredit) } : null,
+			gambar: data.gambar
+				? { url: data.gambar.url, alt: String(data.gambar.alt), kredit: String(data.gambar.kredit), jenis: data.gambar.jenis === 'ilustrasi' ? 'ilustrasi' : 'foto' }
+				: null,
 			sumber: (data.sumber ?? []).map((s: any) => ({ nama: String(s.nama), url: s.url ? String(s.url) : null })),
 			koreksi: Array.isArray(data.koreksi) ? data.koreksi.map((k: any) => ({ tanggal: k.tanggal, catatan: String(k.catatan) })) : [],
 			html,
