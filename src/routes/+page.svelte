@@ -428,13 +428,17 @@
 				<p class="pil"><span class="titik" aria-hidden="true"></span>Pembinaan generasi muslim · gratis</p>
 				<h1 id="judul-beranda">Belajar Islam dari nol sampai paham</h1>
 				<p class="sub">
-					Aqidah, adab, kebiasaan baik, ilmu, keterampilan, dan teman belajar dalam satu aplikasi. Pelan, berurutan, dan bersumber dari kitab yang jelas.
+					Mulai dari satu pelajaran tentang dasar agama. Tonton atau baca materinya, coba kuis, lalu pilih satu amalan untuk hari ini. Tanpa perlu mendaftar.
 				</p>
 				<div class="ctas">
-					<a class="tb tb-utama" href={appRegisterUrl}>Daftar gratis di aplikasi <svg class="ik-s" viewBox="0 0 24 24" aria-hidden="true"><path d={IK.panah} /></svg></a>
-					<a class="tb tb-garis" href="{appBaseUrl}/auth">Sudah punya akun? Masuk</a>
+					<a class="tb tb-utama" href={PELAJARAN_PERTAMA}>Mulai belajar gratis <svg class="ik-s" viewBox="0 0 24 24" aria-hidden="true"><path d={IK.panah} /></svg></a>
+					<a class="tb tb-garis" href="/lembaga">Untuk pengajar dan pengurus</a>
 				</div>
-				<p class="coba">Mau lihat dulu? <a href={PELAJARAN_PERTAMA}>Buka pelajaran pertama tanpa daftar</a></p>
+				<nav class="coba" aria-label="Pilihan belajar dan akun">
+					<a href="{appBaseUrl}/kursus/nahwu-shorof-dari-nol#pemutar">Coba Nahwu Shorof dari Nol</a>
+					<a href={appRegisterUrl}>Daftar gratis</a>
+					<a href="{appBaseUrl}/auth">Masuk</a>
+				</nav>
 				<ul class="trust">
 					<li><svg class="ik-s" viewBox="0 0 24 24" aria-hidden="true"><path d={IK.cek} /></svg>Gratis, tanpa iklan</li>
 					<li><svg class="ik-s" viewBox="0 0 24 24" aria-hidden="true"><path d={IK.cek} /></svg>Aqidah Aswaja, fiqih madzhab Syafi'i</li>
@@ -902,6 +906,10 @@
 		border-color: var(--hijau);
 	}
 	.coba {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0 18px;
 		margin: 14px 0 0;
 		font-size: 14px;
 		color: var(--muted);
@@ -915,8 +923,9 @@
 		text-underline-offset: 3px;
 	}
 	.coba a {
-		display: inline-block;
-		padding: 6px 0;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 	.trust {
 		display: flex;
