@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { onMount as saatKontakSiap } from 'svelte';
+	let kontakSiap = $state(false);
+	saatKontakSiap(() => { kontakSiap = true; });
 	// src/routes/kebijakan-privasi/+page.svelte — kebijakan privasi situs publik santrionline.com.
 	// Situs tanpa iklan pihak ketiga (AdSense dicopot 20 Okt 2026).
 	// Kebijakan aplikasi (app.santrionline.com) tetap di app.santrionline.com/privacy.
@@ -75,7 +78,7 @@
 			</section>
 			<section>
 				<h2 class="text-xl font-extrabold text-so-green">Hak Anda</h2>
-				<p class="mt-2">Anda berhak meminta akses, perbaikan, atau penghapusan data pribadi Anda, serta menarik persetujuan. Kirim permintaan ke <a class="font-semibold text-so-green underline" href={`mailto:${email}`}>{email}</a>. Kami tidak menjual data pribadi Anda.</p>
+				<p class="mt-2">Anda berhak meminta akses, perbaikan, atau penghapusan data pribadi Anda, serta menarik persetujuan. Kirim permintaan ke {#if kontakSiap}<a class="font-semibold text-so-green underline" href={`mailto:${email}`}>{email}</a>{:else}{email.replace('@', ' [at] ')}{/if}. Kami tidak menjual data pribadi Anda.</p>
 			</section>
 			<section>
 				<h2 class="text-xl font-extrabold text-so-green">Perubahan kebijakan</h2>

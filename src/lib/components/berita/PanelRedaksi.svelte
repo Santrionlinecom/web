@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { onMount as saatKontakSiap } from 'svelte';
+	let kontakSiap = $state(false);
+	saatKontakSiap(() => { kontakSiap = true; });
 	// src/lib/components/berita/PanelRedaksi.svelte — tautan transparansi redaksi + langganan (indeks & kategori).
 	import { REDAKSI } from '$lib/berita/redaksi.js';
 </script>
@@ -14,7 +17,7 @@
 	</div>
 	<div class="card">
 		<h2>Kirim kabar</h2>
-		<p>Kabar dari pesantren, TPQ, masjid, atau forum bahtsul masail Anda? Kirim ke <a href="mailto:{REDAKSI.email}?subject=Kabar%20untuk%20SantriOnline%20News">{REDAKSI.email}</a> beserta narasumber yang bisa dihubungi.</p>
+		<p>Kabar dari pesantren, TPQ, masjid, atau forum bahtsul masail Anda? Kirim ke {#if kontakSiap}<a href="mailto:{REDAKSI.email}?subject=Kabar%20untuk%20SantriOnline%20News">{REDAKSI.email}</a>{:else}{REDAKSI.email.replace('@', ' [at] ')}{/if} beserta narasumber yang bisa dihubungi.</p>
 	</div>
 	<div class="card">
 		<h2>Berlangganan</h2>
