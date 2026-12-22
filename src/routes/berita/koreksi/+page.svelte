@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { onMount as saatKontakSiap } from 'svelte';
+	let kontakSiap = $state(false);
+	saatKontakSiap(() => { kontakSiap = true; });
 	// src/routes/berita/koreksi/+page.svelte — cara mengajukan koreksi/hak jawab + log koreksi publik.
 	import JsonLd from '$lib/components/JsonLd.svelte';
 	import MetaGambar from '$lib/components/MetaGambar.svelte';
@@ -34,7 +37,7 @@
 		<h1>Koreksi dan Hak Jawab</h1>
 		<div class="brt-teks">
 			<h2>Cara mengajukan</h2>
-			<p>Kirim email ke <a href="mailto:{REDAKSI.email}?subject=Koreksi%20berita%20SantriOnline%20News">{REDAKSI.email}</a> dengan menyebut alamat (URL) berita, bagian yang keliru, data yang benar beserta buktinya, dan nama serta kontak Anda. Untuk hak jawab, sertakan tanggapan yang ingin dimuat.</p>
+			<p>Kirim email ke {#if kontakSiap}<a href="mailto:{REDAKSI.email}?subject=Koreksi%20berita%20SantriOnline%20News">{REDAKSI.email}</a>{:else}{REDAKSI.email.replace('@', ' [at] ')}{/if} dengan menyebut alamat (URL) berita, bagian yang keliru, data yang benar beserta buktinya, dan nama serta kontak Anda. Untuk hak jawab, sertakan tanggapan yang ingin dimuat.</p>
 			<p>InsyaAllah kami tanggapi dalam 1–2 hari kerja. Koreksi yang diterima dimuat di bagian bawah berita yang bersangkutan dan tercantum di daftar berikut.</p>
 			<h2>Daftar koreksi</h2>
 			{#if data.koreksi.length}

@@ -176,7 +176,9 @@ test('halaman: kosong jujur (tanpa berita palsu), kategori kosong noindex', asyn
 		assert.equal(h.status, 200, p);
 		assert.deepEqual(auditHtml(h.html, p).masalah, [], p);
 	}
-	assert.match((await render('/berita/redaksi')).html, /masyogik@santrionline\.com/);
+	const redaksi = (await render('/berita/redaksi')).html;
+	assert.match(redaksi, /masyogik \[at\] santrionline\.com/);
+	assert.doesNotMatch(redaksi, /href="mailto:/);
 	const ns = await (await GET('/src/routes/news-sitemap.xml/+server.ts'))({});
 	const xml = await ns.text();
 	assert.match(xml, /<urlset[^>]*sitemap-news/);

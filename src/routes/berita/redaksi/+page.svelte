@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { onMount as saatKontakSiap } from 'svelte';
+	let kontakSiap = $state(false);
+	saatKontakSiap(() => { kontakSiap = true; });
 	// src/routes/berita/redaksi/+page.svelte — susunan redaksi & alur moderasi (fakta dari src/lib/berita/redaksi.js).
 	import JsonLd from '$lib/components/JsonLd.svelte';
 	import MetaGambar from '$lib/components/MetaGambar.svelte';
@@ -38,7 +41,7 @@
 				<li>Pengelola: {REDAKSI.pengelola} (NIB {REDAKSI.nib})</li>
 				<li>Penanggung jawab: {REDAKSI.penanggungJawab}</li>
 				<li>Alamat: {REDAKSI.alamat}</li>
-				<li>Email redaksi: <a href="mailto:{REDAKSI.email}">{REDAKSI.email}</a> · <a href="/kontak">halaman Kontak</a></li>
+				<li>Email redaksi: {#if kontakSiap}<a href="mailto:{REDAKSI.email}">{REDAKSI.email}</a>{:else}{REDAKSI.email.replace('@', ' [at] ')}{/if} · <a href="/kontak">halaman Kontak</a></li>
 			</ul>
 			<p>SantriOnline News bukan perusahaan pers yang terverifikasi Dewan Pers. Kami memakai Pedoman Pemberitaan Media Siber sebagai acuan kerja; lihat <a href="/berita/pedoman-pemberitaan">pedoman pemberitaan</a> kami.</p>
 			<h2>Alur telaah naskah</h2>

@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { onMount as saatKontakSiap } from 'svelte';
+	let kontakSiap = $state(false);
+	saatKontakSiap(() => { kontakSiap = true; });
 	// src/routes/tentang/+page.svelte — halaman Tentang SantriOnline.
 	// Identitas usaha (NIB/KBLI/alamat) sengaja ditulis apa adanya; tanpa nomor pajak
 	// dan tanpa nomor telepon. Jangan tambahkan angka atau testimoni karangan.
@@ -218,7 +221,7 @@
 					<ul class="mt-5 flex flex-wrap gap-3 text-sm font-bold">
 						<li><a class="inline-flex rounded-full border border-so-border px-4 py-2 text-so-green hover:border-so-green/40" href={linkedinUrl} rel="noopener me">LinkedIn</a></li>
 						<li><a class="inline-flex rounded-full border border-so-border px-4 py-2 text-so-green hover:border-so-green/40" href={githubUrl} rel="noopener">GitHub</a></li>
-						<li><a class="inline-flex rounded-full bg-so-green px-4 py-2 text-white hover:bg-so-green-3" href={`mailto:${email}`}>{email}</a></li>
+						<li>{#if kontakSiap}<a class="inline-flex rounded-full bg-so-green px-4 py-2 text-white hover:bg-so-green-3" href={`mailto:${email}`}>{email}</a>{:else}{email.replace('@', ' [at] ')}{/if}</li>
 					</ul>
 				</div>
 				<div class="rounded-3xl border border-so-border bg-so-cream p-6 sm:p-8">
@@ -228,7 +231,7 @@
 						<div><dt class="font-bold text-so-ink">Bentuk usaha</dt><dd class="text-so-muted">Usaha perorangan (usaha mikro) atas nama Yogik Pratama Aprilian, terdaftar sejak 2020</dd></div>
 						<div><dt class="font-bold text-so-ink">Nomor Induk Berusaha</dt><dd class="text-so-muted">NIB 0229010241784</dd></div>
 						<div><dt class="font-bold text-so-ink">Bidang usaha</dt><dd class="text-so-muted">KBLI 62199 (Aktivitas Pemrograman Komputer Lainnya)</dd></div>
-						<div><dt class="font-bold text-so-ink">Email</dt><dd><a class="font-semibold text-so-green underline" href={`mailto:${email}`}>{email}</a></dd></div>
+						<div><dt class="font-bold text-so-ink">Email</dt><dd>{#if kontakSiap}<a class="font-semibold text-so-green underline" href={`mailto:${email}`}>{email}</a>{:else}{email.replace('@', ' [at] ')}{/if}</dd></div>
 						<div><dt class="font-bold text-so-ink">Kode sumber</dt><dd><a class="font-semibold text-so-green underline" href={githubUrl} rel="noopener">github.com/santrionlinecom</a></dd></div>
 						<div>
 							<dt class="font-bold text-so-ink">Akun resmi</dt>
