@@ -111,6 +111,14 @@
 			{#if p.durasi_baca}<span>Baca {p.durasi_baca}</span>{/if}
 			<span>{p.kuis.length} soal</span>
 		</div>
+		{#if terbit}
+			<nav class="langkah" aria-label="Langkah belajar">
+				{#if !videoGagal}<a href="#h-tonton">Tonton</a>{/if}
+				<a href="#h-baca">Baca</a>
+				{#if p.kuis.length}<a href="#h-coba">Kuis · {jawab.filter(j => j != null).length}/{p.kuis.length}</a>{/if}
+				<a href="#h-bawa">Bawa pulang</a>
+			</nav>
+		{/if}
 	</header>
 
 	<section class="blok" aria-labelledby="h-tonton">
@@ -121,7 +129,7 @@
 					<Ikon nama="film" ukuran={28} aksen="#1f8a5b" />
 				</div>
 				<b>Video sedang disiapkan</b>
-				<p>Video stickman untuk pelajaran ini sedang diproduksi dan diperiksa. Sementara itu, langsung baca materinya di bawah.</p>
+				<p>Materi tetap bisa dipelajari tanpa video. <a class="arah" href="#h-baca">Langsung baca materi →</a></p>
 			</div>
 		{:else}
 			<div class="vid">
@@ -196,6 +204,7 @@
 				Kamu menjawab benar <b>{benar} dari {p.kuis.length}</b>.
 				{benar === p.kuis.length ? 'Masya Allah, mantap. Lanjut ke kartu Bawa Pulang.' : 'Tidak apa-apa. Baca lagi bagian yang terlewat, lalu coba ulang.'}
 				<button type="button" class="ulang" onclick={() => (jawab = p.kuis.map(() => null))}>Ulangi kuis</button>
+				<a class="arah" href={benar === p.kuis.length ? '#h-bawa' : '#h-baca'}>{benar === p.kuis.length ? 'Buka kartu pelajaran' : 'Baca ulang materi'} →</a>
 			</div>
 		{/if}
 	</section>
@@ -225,8 +234,6 @@
 	<nav class="pn" aria-label="Pelajaran lain">
 		{#if data.sebelumnya}
 			<a class="card prev" href={data.sebelumnya.href}><small>&larr; Sebelumnya</small><b>{data.sebelumnya.modul}.{data.sebelumnya.no} {data.sebelumnya.judul}</b></a>
-		{:else}
-			<a class="card prev" href="/tipe-santri"><small>&larr; Belum tes?</small><b>Cek Tipe Santri kamu</b></a>
 		{/if}
 		{#if data.berikutnya}
 			<a class="card next" href={data.berikutnya.href}><small>Berikutnya &rarr;</small><b>{data.berikutnya.modul}.{data.berikutnya.no} {data.berikutnya.judul}</b></a>
@@ -234,6 +241,12 @@
 			<a class="card next" href="/belajar"><small>Semua modul &rarr;</small><b>Lihat daftar pelajaran</b></a>
 		{/if}
 	</nav>
+	{#if terbit && !data.sebelumnya}
+		<nav class="langkah" aria-label="Pilihan setelah pelajaran pertama">
+			<a href="https://app.santrionline.com/kursus/nahwu-shorof-dari-nol#pemutar">Coba Nahwu Shorof dari Nol</a>
+			<a href="/tipe-santri">Cek Tipe Santri kamu</a>
+		</nav>
+	{/if}
 </article>
 
 <style>
@@ -294,7 +307,10 @@
 	.blok {
 		padding: 26px 0 6px;
 	}
+	.langkah { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; }
+	.langkah a, .arah { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 	.bh {
+		scroll-margin-top: 96px;
 		display: flex;
 		align-items: center;
 		gap: 10px;
