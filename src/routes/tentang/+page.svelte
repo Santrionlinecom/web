@@ -148,6 +148,7 @@
 			<div class="mx-auto max-w-4xl text-center">
 				<p class="text-xs font-bold uppercase tracking-[0.18em] text-so-accent-ink">Tentang Kami</p>
 				<h1 class="font-display mt-4 text-4xl font-bold tracking-[-0.04em] text-so-green sm:text-6xl">Tentang SantriOnline</h1>
+				<a href="#english" lang="en" class="mt-3 inline-flex min-h-11 items-center font-semibold text-so-green underline underline-offset-4">English: our voice AI plans</a>
 				<p class="mx-auto mt-6 max-w-3xl text-lg leading-8 text-so-muted sm:text-xl">
 					SantriOnline adalah sistem pembinaan generasi muslim. Kami ingin setiap anak dan remaja tumbuh dengan aqidah yang lurus, adab yang terjaga, amal yang nyata, ilmu yang hidup, keterampilan yang berguna, dan komunitas yang saling menguatkan.
 				</p>
@@ -207,6 +208,25 @@
 				<p class="mt-6 text-sm text-so-muted">
 					Baca selengkapnya di <a class="font-semibold text-so-green underline" href="/kebijakan-privasi">Kebijakan Privasi situs</a>, <a class="font-semibold text-so-green underline" href={`${appUrl}/privacy`}>Kebijakan Privasi aplikasi</a> dan <a class="font-semibold text-so-green underline" href={`${appUrl}/syarat`}>Syarat Layanan</a>.
 				</p>
+			</div>
+		</section>
+
+		<section id="cartesia" class="mx-auto max-w-5xl scroll-mt-24 px-4 py-12 sm:px-6" aria-labelledby="dukungan-title">
+			<h2 id="dukungan-title" class="font-display text-3xl font-bold text-so-green">Dukungan teknologi</h2>
+			<a href="https://www.cartesia.ai/startups" rel="sponsored noopener" class="mt-5 block w-full max-w-xs rounded-2xl focus-visible:outline-2">
+				<img src="/cartesia-grant.webp" alt="SantriOnline — Cartesia Startups Grant recipient" width="800" height="800" loading="lazy" class="h-auto w-full rounded-2xl" />
+			</a>
+			<div class="mt-6 grid gap-6 text-base leading-7 text-so-ink md:grid-cols-2">
+				<div lang="id">
+					<h3 class="text-lg font-bold">Belajar sambil menyimak</h3>
+					<p class="mt-2">SantriOnline diterima dalam Cartesia Startups Grant Program. Kami berencana menguji narasi suara untuk penjelasan pelajaran dalam bahasa Indonesia dan Inggris. Santri bisa membaca satu paragraf, mendengarkannya, lalu mengulang bagian yang sulit.</p>
+					<p class="mt-3">Sebelum menerbitkan audio, kami akan memeriksa pelafalan dan kesesuaiannya dengan naskah. Uji ini untuk penjelasan materi, bukan untuk menggantikan bacaan Al-Qur’an dari qari.</p>
+				</div>
+				<div id="english" lang="en" class="scroll-mt-24 border-t border-so-border pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+					<h3 class="text-lg font-bold">Learning by listening at SantriOnline</h3>
+					<p class="mt-2">SantriOnline is an Islamic learning platform based in Batu, Indonesia. We’ve been accepted into the Cartesia Startups Grant Program. We plan to test AI narration for lessons in Indonesian and English so learners can read a paragraph, listen to it and replay the parts they find difficult.</p>
+					<p class="mt-3">Before publishing audio, we’ll check pronunciation and compare each recording with the written lesson. The pilot is for lesson explanations, not for replacing human recitation of the Qur’an.</p>
+				</div>
 			</div>
 		</section>
 
