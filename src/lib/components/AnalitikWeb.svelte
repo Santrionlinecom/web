@@ -1,13 +1,12 @@
 <script lang="ts">
- import { afterNavigate } from '$app/navigation';
+ 
  import { onMount } from 'svelte';
  import { page } from '$app/state';
  const key = 'so.ga4.web.v1';
  let choice = $state('');
  let ready = $state(false);
  let settings = $state(false);
- let section = $state('');
- let visit = $state(0);
+ 
  function read() {
   try { return localStorage.getItem(key) || ''; } catch { return ''; }
  }
@@ -18,10 +17,10 @@
   window.addEventListener('pageshow', update);
   return () => { window.removeEventListener('storage', update); window.removeEventListener('pageshow', update); };
  });
- afterNavigate(({to}) => {
-  const id = to?.route.id;
-  section = id === '/' ? 'beranda' : id?.match(/^\/(berita|belajar|blog|katalog|lembaga|literasi|fitur|kitab|video|tentang|kontak|tipe-santri|aplikasi-pondok-pesantren|aplikasi-raport-tpq|aplikasi-hafalan-quran)(?:\/|$)/)?.[1] || '';
-  visit++;
+ const section = $derived.by(() => {
+  const id = page.route.id ?? page.url.pathname;
+  return id === '/' ? 'beranda' : id?.match(/^\/(berita|belajar|blog|katalog|lembaga|literasi|fitur|kitab|video|tentang|kontak|tipe-santri|aplikasi-pondok-pesantren|aplikasi-raport-tpq|aplikasi-hafalan-quran)(?:\/|$)/)?.[1] || '';
+
  });
  function choose(value: 'ya' | 'tidak') {
   try { localStorage.setItem(key,value); } catch { /* fail closed */ }
@@ -35,7 +34,7 @@
  }
 </script>
 {#if ready && section && page.status === 200 && choice === 'ya'}
- {#key visit}<iframe hidden title="Statistik kunjungan" referrerpolicy="no-referrer" src={'/statistik-web.html#'+section}></iframe>{/key}
+ {#key page.url.pathname}<iframe hidden title="Statistik kunjungan" referrerpolicy="no-referrer" src={'/statistik-web#'+section}></iframe>{/key}
 {/if}
 {#if ready && page.url.pathname === '/kebijakan-privasi'}
  <button class="atur" onclick={() => settings = true}>Atur izin analitik</button>
