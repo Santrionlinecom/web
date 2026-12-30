@@ -3,6 +3,7 @@
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import './layout.css';
+	import AnalitikWeb from '$lib/components/AnalitikWeb.svelte';
 	import '$lib/belajar/situs.css';
 	import favicon from '$lib/assets/favicon.png';
 	import HeaderSitus from '$lib/components/situs/HeaderSitus.svelte';
@@ -42,6 +43,7 @@
 	<link rel="alternate" type="application/rss+xml" title="SantriOnline (RSS)" href="https://santrionline.com/rss.xml" />
 	<link rel="alternate" type="application/feed+json" title="SantriOnline (JSON Feed)" href="https://santrionline.com/feed.json" />
 </svelte:head>
+<AnalitikWeb />
 {#if situsBaru}
 	<div class="sb">
 		<HeaderSitus />
