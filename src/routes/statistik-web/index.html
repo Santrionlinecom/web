@@ -1,0 +1,20 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>SantriOnline</title>
+<script>
+(() => {
+ const id = 'G-1T3YGXJHWT', section = location.hash.slice(1);
+ const allowed = () => location.origin === 'https://santrionline.com' && parent !== window && parent === top && parent.location.origin === location.origin && localStorage.getItem('so.ga4.web.v1') === 'ya';
+ if (!allowed() || !/^(beranda|berita|belajar|blog|katalog|lembaga|literasi|fitur|kitab|video|tentang|kontak|tipe-santri|aplikasi-pondok-pesantren|aplikasi-raport-tpq|aplikasi-hafalan-quran)$/.test(section)) return;
+ window.dataLayer = [];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ const tag = document.createElement('script');
+ tag.src = 'https://www.googletagmanager.com/gtag/js?id='+id;
+ tag.onload = () => {
+  if (!allowed()) return;
+  gtag('js',new Date());
+  gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_prefix:'soWeb',cookie_expires:7776000,page_referrer:'',page_title:'SantriOnline • '+section,page_location:location.origin+'/'+(section==='beranda'?'':section)});
+  gtag('event','page_view',{send_to:id});
+ };
+ document.head.append(tag);
+})();
+</script></html>

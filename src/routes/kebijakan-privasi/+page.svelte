@@ -11,7 +11,7 @@
 	import { graf, halamanWeb, remah } from '$lib/seo.js';
 	import logo from '$lib/assets/logo.png';
 	const email = 'masyogik@santrionline.com';
-	const diperbarui = '20 Oktober 2026';
+	const diperbarui = '30 Desember 2026';
 	const deskripsi = 'Kebijakan privasi santrionline.com: data yang dikumpulkan, cookie, layanan pihak ketiga, hak Anda, dan cara menghubungi kami.';
 	const ld = graf(halamanWeb({ tipe: 'WebPage', path: '/kebijakan-privasi', name: 'Kebijakan Privasi SantriOnline', description: deskripsi }), remah([{ name: 'Kebijakan Privasi', path: '/kebijakan-privasi' }]));
 </script>
@@ -62,7 +62,7 @@
 			</section>
 			<section>
 				<h2 class="text-xl font-extrabold text-so-green">Cookie</h2>
-				<p class="mt-2">Cookie adalah berkas kecil yang disimpan peramban Anda. Situs ini memakai cookie yang diperlukan agar situs berjalan, bukan untuk iklan. Anda bisa menghapus atau memblokir cookie lewat pengaturan peramban; sebagian fitur mungkin tidak berjalan sempurna setelahnya.</p>
+				<p class="mt-2">Cookie adalah berkas kecil yang disimpan peramban Anda. Selain cookie yang diperlukan, hanya jika Anda memilih Izinkan, Google Analytics 4 menerima bagian situs yang dibuka dan data teknis perangkat serta memproses alamat IP untuk statistik. Cookie analitik berlaku 90 hari dan tidak digunakan untuk iklan. Pilihan disimpan di peramban ini. Untuk menarik izin, pilih Atur izin analitik lalu Tolak di halaman ini. Lihat <a href="https://policies.google.com/technologies/partner-sites" class="underline">cara Google mengolah data</a>. Anda bisa menghapus atau memblokir cookie lewat pengaturan peramban; sebagian fitur mungkin tidak berjalan sempurna setelahnya.</p>
 			</section>
 			<section>
 				<h2 class="text-xl font-extrabold text-so-green">Tanpa iklan pihak ketiga</h2>
